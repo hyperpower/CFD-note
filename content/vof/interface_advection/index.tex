@@ -1,30 +1,174 @@
 \section{界面对流 (Interface Advection)}
 \label{sec:interface_advection}
 
-体积分数函数 (volume fraction function) $C$ 由流场被动对流 (passive advection)，其对流方程 (advection equation) 为：
+VOF 方法先由单元体积分数重构界面，再根据速度场计算穿过单元面的参考相体积，更新各单元的体积分数。本节介绍二维均匀 Cartesian 网格上的方向分裂方法，重点讨论欧拉隐式 (Eulerian implicit, EI) 和拉格朗日显式 (Lagrangian explicit, LE) 格式及其组合 \cite{Scardovelli2003}\cite{Aulisa2003}\cite{Aulisa2007}。
 
+\subsection{对流方程与方向分裂}
+
+对于边长为 $h$ 的二维单元 $K_{ij}$，式~\eqref{eq:vof_cell_average} 可写为
 \begin{equation}
-\frac{\partial C}{\partial t} + \nabla \cdot (\mathbf{u} C) = 0
+C_{ij}(t)=\frac{1}{h^2}\int_{K_{ij}}c(x,y,t)\,\mathrm dA.
 \end{equation}
-
-其中 $\mathbf{u}$ 为速度场 (velocity field)。若流动不可压缩 (incompressible flow)，即 $\nabla \cdot \mathbf{u} = 0$，对流方程可改写为：
-
+二维不可压缩速度场 $\mathbf u=(u,v)$ 满足
 \begin{equation}
-\frac{\partial C}{\partial t} + \mathbf{u} \cdot \nabla C = 0
+\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0.
 \end{equation}
-
-VOF 对流方法主要分为多维非分裂格式 (multidimensional unsplit schemes) 和一维分裂格式 (one-dimensional split schemes)。
-
-\subsection{拉格朗日格式 (Lagrangian scheme)}
-
-界面对流通过算子分裂 (operator splitting) 沿各空间方向分别进行。算法的基本特征如下图所示。
+方向分裂将多维输运拆为各坐标方向的扫描。单独考虑 $x$ 方向时，对应的输运方程为
+\begin{equation}
+\frac{\partial c}{\partial t}
++\frac{\partial(uc)}{\partial x}
+=c\frac{\partial u}{\partial x}.
+\label{eq:vof_x_advection}
+\end{equation}
+虽然完整速度场无散度，但单独一个方向上的速度梯度一般不为零。例如，流体沿 $x$ 拉伸、沿 $y$ 压缩，两方向的变化合起来才保持面积。因此，单方向扫描需要保留右端的压缩膨胀项。
 
 \pyfigure[function=plot_velocity_flux]{figures/interface_advection.py}
-    {穿过单元 $(i,j)$ 左右面的速度通量 (velocity fluxes)。}
+    {穿过单元 $(i,j)$ 左右面的速度通量。}
     {fig:interface_advection_velocity_flux}
 
+设左右面速度为 $u_L,u_R$，定义带符号的面 Courant 数与差值
+\begin{equation}
+U_L=\frac{u_L\Delta t}{h},\qquad
+U_R=\frac{u_R\Delta t}{h},\qquad d_x=U_R-U_L.
+\label{eq:vof_courant}
+\end{equation}
+以下面通量均以向右为正，$F_R<0$ 表示参考相从右侧流入。
+
+\subsection{有限体积更新式}
+
+对式~\eqref{eq:vof_x_advection} 在固定单元 $K_{ij}$ 和时间区间 $[t^n,t^{n+1}]$ 上积分，再除以 $h^2$。时间项给出 $C^*-C^n$，其中 $C^*$ 表示本次 $x$ 扫描结束后的体积分数。对通量项沿 $x$ 积分，得到右面通量减左面通量，因此
+\begin{equation}
+C^*=C^n+\mathcal F_L-\mathcal F_R+S,
+\label{eq:vof_integral_update}
+\end{equation}
+其中 $\mathcal F_L,\mathcal F_R$ 是面上的精确时空积分通量，$S$ 是压缩膨胀项。例如，右面通量为
+\begin{equation}
+\mathcal F_R=\frac{1}{h^2}
+\int_{t^n}^{t^{n+1}}\int_{\text{右面}}uc\,\mathrm dy\,\mathrm dt.
+\end{equation}
+数值方法用几何扫掠区域中参考相的面积近似这些通量。在单元内对速度沿 $x$ 线性插值，且本次扫描中面速度固定时，
+\begin{equation}
+S\approx\frac{u_R-u_L}{h}
+\int_{t^n}^{t^{n+1}}C_{ij}(t)\,\mathrm dt
+\approx\widetilde C\,(U_R-U_L).
+\end{equation}
+这里 $\widetilde C$ 是时间平均体积分数的近似值。于是得到单方向更新式
+\begin{equation}
+\boxed{C^*=C^n+F_L-F_R+\widetilde C\,d_x.}
+\label{eq:vof_split_update}
+\end{equation}
+式中的 $F_L,F_R$ 已经是除以 $h^2$ 的带符号扫掠面积，$d_x$ 也已包含 $\Delta t/h$，因此不能再重复乘以该因子。三维情况下相应地使用参考相体积除以 $h^3$。
+
+对于全为参考相的单元，若进出流体也全为参考相，则 $F_L=U_L$、$F_R=U_R$。通量收支为 $-d_x$，压缩膨胀项为 $d_x$，故单方向扫描后仍有 $C^*=1$。
+
 \pyfigure[function=plot_volume_regions]{figures/interface_advection.py}
-    {分裂界面对流格式使用的子单元体积区域 (subcell volume regions)。}
+    {方向分裂界面对流中使用的子单元区域。}
     {fig:interface_advection_volume_regions}
 
-\subsection{欧拉格式 (Eulerian scheme)}
+\subsection{欧拉隐式格式}
+
+EI 格式在压缩膨胀项中取 $\widetilde C=C^*$。将未知量移到左边，有
+\begin{equation}
+\boxed{C^*=\frac{C^n+F_L^{EI}-F_R^{EI}}{1-d_x}.}
+\label{eq:vof_ei}
+\end{equation}
+通量由旧时刻的界面几何计算。隐式体现在压缩膨胀项使用 $C^*$，整理后每个单元只需做一次除法。
+
+在目标单元的局部无量纲坐标 $0\le x,y\le1$ 中，从固定的左右面向后追踪，出发区域的 $x$ 范围为
+\begin{equation}
+[-U_L,\,1-U_R],\qquad \text{宽度}=1-d_x.
+\end{equation}
+当两个面速度均为正时，左边从左邻居收集宽为 $U_L$ 的条带，右边扣去本单元中宽为 $U_R$ 的条带。式~\eqref{eq:vof_ei} 的分子是出发区域内的参考相面积，分母是出发矩形的总面积。将矩形沿 $x$ 均匀映射回目标单元后，体积分数等于二者之比。面速度为负时，应根据速度方向从对应的迎风单元取几何区域。
+
+\subsection{拉格朗日显式格式}
+
+LE 格式在压缩膨胀项中取 $\widetilde C=C^n$，得到
+\begin{equation}
+\boxed{C^*=C^n(1+d_x)+F_L^{LE}-F_R^{LE}.}
+\label{eq:vof_le}
+\end{equation}
+几何上，先让本单元及其中的界面随流体变形，再用固定网格面裁剪并将越界部分分配给邻居。对单元内速度作线性插值，局部坐标映射为
+\begin{equation}
+x'=U_L+(1+d_x)x,\qquad y'=y.
+\label{eq:vof_le_map}
+\end{equation}
+原单元和其中的参考相面积都乘以 $1+d_x$，因此式~\eqref{eq:vof_le} 的第一项是变形后的参考相面积。
+
+例如，原界面为 $m_xx+m_yy=\alpha$，参考相位于 $m_xx+m_yy\le\alpha$。将式~\eqref{eq:vof_le_map} 的逆映射代入，变形后的参考相满足
+\begin{equation}
+\frac{m_x}{1+d_x}x'+m_yy'
+\le\alpha+\frac{m_xU_L}{1+d_x}.
+\end{equation}
+因此 LE 通量需要使用变形后的界面计算。即使面速度相同，EI 在旧界面上截取的面积和 LE 在变形界面上截取的面积也可能不同。
+
+\subsection{同一界面的 EI 与 LE 通量}
+
+取单位正方形中的参考相 $x+y\le1$，则 $C^n=1/2$。令 $U_L=0$、$U_R=0.2$，左面无通量，单独执行一次 $x$ 扫描。
+
+EI 在旧三角形上截取 $0.8\le x\le1$ 的部分，故
+\begin{equation}
+F_R^{EI}=\tfrac12(0.2)^2=0.02,\qquad
+C^*_{EI}=\frac{0.5-0.02}{0.8}=0.6.
+\end{equation}
+LE 先将三角形拉伸至 $x'=1.2$，斜边变为 $y'=1-x'/1.2$。固定右面处的截口高度为 $1/6$，故
+\begin{equation}
+F_R^{LE}=\tfrac12(0.2)\tfrac16=\frac1{60},\qquad
+C^*_{LE}=0.5(1.2)-\frac1{60}=\frac7{12}.
+\end{equation}
+这个自拟算例可用于检查 EI 和 LE 的几何通量是否分别按各自的界面计算。
+
+\subsection{二维 EI--LE 组合与守恒}
+
+先沿 $x$ 方向做 EI，再沿 $y$ 方向做 LE。定义 $d_y=V_T-V_B$，其中 $V_T,V_B$ 是上、下面的带符号 Courant 数。以 $Q_x=F_L^{EI}-F_R^{EI}$ 和 $Q_y=F_B^{LE}-F_T^{LE}$ 分别表示两个方向的净流入，则
+\begin{equation}
+\begin{aligned}
+C^*&=C^n+Q_x+C^*d_x,\\
+C^{n+1}&=C^*+Q_y+C^*d_y.
+\end{aligned}
+\end{equation}
+第一步的终值是第二步的初值，因此两个压缩膨胀项使用相同的 $C^*$。两式相加得
+\begin{equation}
+C^{n+1}=C^n+Q_x+Q_y+C^*(d_x+d_y).
+\label{eq:vof_eile_balance}
+\end{equation}
+当面速度满足离散不可压缩条件 $d_x+d_y=0$，压缩膨胀项逐单元相消。如果相邻单元共用同一个面通量，则内部面通量在全域求和时相消。周期边界或封闭无穿透边界下，总参考相面积守恒；有开口边界时，总量变化由边界净通量决定。
+
+二维论文 \cite{Aulisa2003} 还从几何映射解释守恒和有界性。对于从出发矩形到达目标位置的组合映射，
+\begin{equation}
+x'=\frac{x+U_L}{1-d_x},\qquad
+y'=(1+d_y)y+V_B,\qquad
+J=\frac{1+d_y}{1-d_x}.
+\label{eq:vof_eile_map}
+\end{equation}
+离散无散度条件给出 $d_y=-d_x$，故 $J=1$，完整映射保持面积。它并不意味着某个固定单元的体积分数不变，因为流体仍可穿过该单元的边界。
+
+以 $d_x=0.2$、$d_y=-0.2$ 为例，映射先沿 $x$ 放大 $1.25$ 倍，再沿 $y$ 缩小到 $0.8$ 倍，两者乘积为 $1$。取前述三角形及 $U_L=V_B=0$，出发矩形 $[0,0.8]\times[0,1]$ 的参考相面积为 $0.48$。EI 后面积为 $0.60$，再经 LE 压缩后回到 $0.48$。最终固定单元还可能从邻居接收流体，因此不能仅凭这一块流体求出最终的 $C^{n+1}$。
+
+单块映射保面积还需要与区域的完整拼接结合，才能说明整体性质。相邻出发矩形共用同一面速度确定的边界，相邻到达矩形亦然。在映射不翻转、相应区域无重叠且覆盖计算域的条件下，设 $D_p$ 为出发区域，$R_p$ 为到达区域，$S_p\subseteq R_p$ 为其中的参考相，$K_q$ 为固定网格单元，则
+\begin{equation}
+C_q^{n+1}=\frac1{|K_q|}\sum_p|S_p\cap K_q|,
+\qquad
+0\le\sum_p|S_p\cap K_q|
+\le\sum_p|R_p\cap K_q|=|K_q|.
+\end{equation}
+因此 $0\le C_q^{n+1}\le1$。在周期或封闭边界下，出发区域覆盖旧流场、完整映射保面积，且每块到达流体恰好被固定网格统计一次，于是总参考相面积也保持不变。若采用分裂版本，须在中间重构时保持单元参考相面积。
+
+\subsection{分裂、非分裂与三维推广}
+
+分裂版本先由 $C^n$ 重构界面，执行 $x$ 向 EI，得到全场 $C^*$，再由 $C^*$ 重新重构界面并执行 $y$ 向 LE。非分裂版本直接利用组合映射输运几何区域，不进行这次中间重构 \cite{Aulisa2003}\cite{Aulisa2007}。中间重构可以保持每个单元的参考相面积，但可能改变其局部分布，因此两种版本的最终界面形状不必相同。分裂计算时，可在连续时间步中交替使用 $x$--EI、$y$--LE 和 $y$--EI、$x$--LE，以减小固定扫描顺序带来的方向偏差。
+
+二维证明不能直接推广到三维。若在 $x$ 向 EI 后，简单追加 $y$、$z$ 向 LE，则组合体积比为
+\begin{equation}
+J_{3D}=\frac{(1+d_y)(1+d_z)}{1-d_x}.
+\end{equation}
+即使 $d_x+d_y+d_z=0$，仍有 $J_{3D}=1+d_yd_z/(1-d_x)$，一般不等于 $1$。三维的守恒处理需要进一步设计，参见 \cite{Aulisa2007}。
+
+\subsection{实现与验证要点}
+
+\begin{itemize}
+\item 几何通量可使用前述斜三角形检查，EI 右面通量应为 $1/50$，LE 应为 $1/60$。
+\item 对全场 $C=0$ 或 $C=1$ 的情况，即使各方向速度梯度非零，也应检查每次扫描后的纯相保持情况。
+\item 记录每次扫描后截断前的最小、最大体积分数，检查有界性。直接截断可能掩盖通量或几何计算引起的质量误差。
+\item 在周期边界和离散无散速度场下，比较每个完整时间步的 $\sum_{i,j}C_{ij}h^2$。内部面应共用同一数值通量。
+\item 时间步应保证出发和到达区域具有正宽度，扫掠范围也应符合具体实现支持的邻域。
+\end{itemize}

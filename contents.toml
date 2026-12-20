@@ -18,7 +18,7 @@ articles = ["structured_fv"]
 [[chapter]]
 id = "vof"
 title = "流体体积法 (Volume of Fluid)"
-articles = ["interface_reconstruction", "interface_advection"]
+articles = ["overview", "transport_equation", "interface_reconstruction", "interface_advection"]
 
 [[chapter]]
 id = "equations"
