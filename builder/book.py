@@ -60,7 +60,10 @@ def prepare(target):
                 .replace("@LABEL@", spec.label))
 
     for chapter in book["chapter"]:
-        body.append(r"\chapter{" + chapter["title"] + "}")
+        chapter_title = chapter["title"]
+        if target == "web":
+            chapter_title = re.sub(r"[^\x00-\x7f]+", r"\\webtext{\g<0>}", chapter_title)
+        body.append(r"\chapter{" + chapter_title + "}")
         for slug in chapter["articles"]:
             key = chapter["id"] + "/" + slug
             article = CONTENT / key

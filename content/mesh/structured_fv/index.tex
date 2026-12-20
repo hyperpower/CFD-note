@@ -1,25 +1,14 @@
-\section{Cell-Centered Structured Grid}
+\section{单元中心结构网格 (Cell-Centered Structured Grid)}
 \label{sec:structured_fv}
 
-Define a two-dimensional region in the real number space,
-where the region is denoted by $\Omega$ and
-its boundary is denoted by $\Gamma$, see \ref{fig-dd}.
+在实数空间中定义二维区域，记为 $\Omega$，其边界 (boundary) 记为 $\Gamma$，见图~\ref{fig-dd}。
 
 \pyfigure{figures/structure_domain.py}
-    {Domain and boundary define}
+    {计算域与边界定义 (Domain and Boundary Definition)}
     {fig-dd}
 
-Structure grid is defined as a grid with a regular topological structure,
-where the grid points are arranged in an orderly manner
-and can typically be uniquely identified
-using a logical two- or three-dimensional coordinate system
-(e.g., $i,j,k$).
-In other words, the cells or control volumes
-(such as quadrilaterals in 2D,  see \ref{fig-cell}, or hexahedrons in 3D)
-in a structured grid are organized
-in a systematic row-and-column fashion,
-with well-defined geometric relationships between neighboring cells.
+结构网格 (structured grid) 是具有规则拓扑结构的网格。网格点有序排列，通常可以使用二维或三维逻辑坐标系 (logical coordinate system)，例如 $i,j,k$，唯一标识。结构网格中的单元 (cell) 或控制体 (control volume) 按行列规律排列，相邻单元之间具有明确的几何关系。二维单元可以是四边形，见图~\ref{fig-cell}，三维单元可以是六面体。
 
 \pyfigure{figures/structure_fv.py}
-    {Structured Grid and cells definition}
+    {结构网格及单元定义 (Structured Grid and Cells)}
     {fig-cell}

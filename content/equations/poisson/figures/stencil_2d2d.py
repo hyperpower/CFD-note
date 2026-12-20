@@ -20,11 +20,11 @@ def draw(ctx):
     # backgroud mesh
     xb = [0, 0, np.nan, -2, 2, np.nan,-2,  2, np.nan,-2,  2, np.nan,1,  1,  np.nan,-1,-1]
     yb = [-2,2, np.nan,  0, 0, np.nan,-1, -1, np.nan, 1,  1, np.nan,-2,  2, np.nan,-2, 2]
-    ax.plot(xb, yb, color="lightgrey", linewidth=2, label=r"Mesh")
+    ax.plot(xb, yb, color="lightgrey", linewidth=2, label='网格 (Mesh)')
     #points
     xn = [0,0, 0, 1, -1]
     yn = [0,1,-1,0, 0]
-    ax.plot(xn, yn, "D", color="k", linewidth=1, label="Points")
+    ax.plot(xn, yn, "D", color="k", linewidth=1, label='网格点 (Points)')
     #link lines
     xn = [0, 0, np.nan, -1, 1]
     yn = [-1,1, np.nan,  0, 0]

@@ -25,7 +25,7 @@ def draw(ctx):
                      edgecolor=colors[2],
                      alpha=0.16,
                      linewidth=2,
-                     label=r"Cell")
+                     label='单元 (Cell)')
     ax.add_patch(rect)
 
     circle = Circle((cx, cy), radius,
@@ -33,7 +33,7 @@ def draw(ctx):
                     edgecolor=colors[0],
                     alpha=0.16,
                     linewidth=2,
-                    label=r"Circle")
+                    label='圆 (Circle)')
     ax.add_patch(circle)
 
     theta = np.linspace(0, 2 * np.pi, 400)
@@ -58,7 +58,7 @@ def draw(ctx):
     intersection = Patch(facecolor="yellow",
                          edgecolor="none",
                          alpha=0.89,
-                         label=r"Intersection")
+                         label='相交区域 (Intersection)')
 
     ax.plot(cx, cy, ".", color="k", markersize=8)
     ax.text(cx, cy - 0.1, r"$(c_x,c_y)$",

@@ -25,7 +25,7 @@ def draw(ctx):
                      edgecolor=colors[2],
                      alpha=0.16,
                      linewidth=2,
-                     label=r"Cell")
+                     label='单元 (Cell)')
     ax.add_patch(rect)
 
     ellipse = Ellipse((cx, cy), 2 * ae, 2 * be,
@@ -33,7 +33,7 @@ def draw(ctx):
                       edgecolor=colors[0],
                       alpha=0.16,
                       linewidth=2,
-                      label=r"Ellipse")
+                      label='椭圆 (Ellipse)')
     ax.add_patch(ellipse)
 
     theta = np.linspace(0, 2 * np.pi, 500)
@@ -59,7 +59,7 @@ def draw(ctx):
     intersection = Patch(facecolor="yellow",
                          edgecolor="none",
                          alpha=0.89,
-                         label=r"Intersection")
+                         label='相交区域 (Intersection)')
 
     ax.plot(cx, cy, ".", color="k", markersize=8)
     ax.text(cx, cy - 0.1, r"$(c_x,c_y)$",

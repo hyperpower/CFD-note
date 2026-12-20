@@ -24,7 +24,7 @@ def draw(ctx):
     #points
     xn = [0,0, 0, 1, -1, -0.9, 0.9]
     yn = [0,1, -1,0,  0, -0.8, 0.8]
-    ax.plot(xn, yn, "D", color="k", linewidth=1, label="Points")
+    ax.plot(xn, yn, "D", color="k", linewidth=1, label='网格点 (Points)')
     #link lines
     xn = [0, 0, np.nan, -1, 1, np.nan, -0.9, 0.9]
     yn = [-1,1, np.nan,  0, 0, np.nan, -0.8, 0.8]

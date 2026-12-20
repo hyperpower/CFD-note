@@ -28,7 +28,7 @@ def draw(ctx):
                       edgecolor=colors[2],
                       alpha=0.16,
                       linewidth=2,
-                      label="Rectangle " + r"$R_1$")
+                      label='矩形 (Rectangle) ' + r"$R_1$")
     ax.add_patch(rect1)
 
     rect2 = Rectangle((u1, v1), u2 - u1, v2 - v1,
@@ -36,7 +36,7 @@ def draw(ctx):
                       edgecolor=colors[0],
                       alpha=0.16,
                       linewidth=2,
-                      label="Rectangle " + r"$R_2$")
+                      label='矩形 (Rectangle) ' + r"$R_2$")
     ax.add_patch(rect2)
 
     intersection = Rectangle((xL, yB), xR - xL, yT - yB,
@@ -47,7 +47,7 @@ def draw(ctx):
     intersection_handle = Patch(facecolor="yellow",
                                 edgecolor="none",
                                 alpha=0.89,
-                                label=r"Intersection")
+                                label='相交区域 (Intersection)')
 
     xb1 = [x1, x1, x2, x2, x1]
     yb1 = [y1, y2, y2, y1, y1]

@@ -2,35 +2,35 @@ title = "CFD-note"
 
 [[chapter]]
 id = "basic"
-title = "Mathematical Foundations"
+title = "数学基础 (Mathematical Foundations)"
 articles = ["norm_define"]
 
 [[chapter]]
 id = "geometry"
-title = "Computational Geometry"
+title = "计算几何 (Computational Geometry)"
 articles = ["circle_rectangle_area", "circle_triangle_area", "ellipse_rectangle_area", "line_rectangle_area", "rectangle_rectangle_area"]
 
 [[chapter]]
 id = "mesh"
-title = "Computational Mesh"
+title = "计算网格 (Computational Mesh)"
 articles = ["structured_fv"]
 
 [[chapter]]
 id = "vof"
-title = "Volume of Fluid"
+title = "流体体积法 (Volume of Fluid)"
 articles = ["interface_reconstruction", "interface_advection"]
 
 [[chapter]]
 id = "equations"
-title = "Governing Equations"
+title = "控制方程 (Governing Equations)"
 articles = ["poisson"]
 
 [[chapter]]
 id = "eno"
-title = "Essentially Non-Oscillatory Schemes"
+title = "本质无振荡格式 (Essentially Non-Oscillatory Schemes)"
 articles = ["one_dimension"]
 
 [[chapter]]
 id = "appendix"
-title = "Appendix"
+title = "附录 (Appendix)"
 articles = ["maclaurin_series"]

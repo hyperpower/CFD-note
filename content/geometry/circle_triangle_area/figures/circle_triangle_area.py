@@ -41,7 +41,7 @@ def add_base_geometry(ax, cx, cy, radius, triangle_points, colors):
                        edgecolor=colors[2],
                        alpha=0.16,
                        linewidth=2,
-                       label=r"Triangle")
+                       label='三角形 (Triangle)')
     ax.add_patch(triangle)
 
     circle = Circle((cx, cy), radius,
@@ -49,7 +49,7 @@ def add_base_geometry(ax, cx, cy, radius, triangle_points, colors):
                     edgecolor=colors[0],
                     alpha=0.16,
                     linewidth=2,
-                    label=r"Circle")
+                    label='圆 (Circle)')
     ax.add_patch(circle)
 
     theta = np.linspace(0.0, 2.0 * np.pi, 400)
@@ -198,13 +198,13 @@ def draw(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
-              alpha=0.16, label=r"Triangle $T$"),
+              alpha=0.16, label='三角形 (Triangle) $T$'),
         Patch(facecolor="yellow", edgecolor="none",
               alpha=0.89, label=r"$T\cap C$"),
         Line2D([0], [0], marker="o", color="k", linestyle="none",
-               markersize=5, label=r"Vertices"),
+               markersize=5, label='顶点 (Vertices)'),
     ]
     ax.legend(handles=handles, loc="upper right",
               fontsize=12)
@@ -259,13 +259,13 @@ def plot_decomposition(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
-              alpha=0.16, label=r"Triangle $T$"),
+              alpha=0.16, label='三角形 (Triangle) $T$'),
         Line2D([0], [0], color="0.35", linestyle="--",
                linewidth=1.4, label=r"$OP_i$"),
         Line2D([0], [0], color=colors[1], linewidth=1.4,
-               label=r"Orientation"),
+               label='方向 (Orientation)'),
     ]
     ax.legend(handles=handles, loc="upper right",
               fontsize=12)
@@ -300,7 +300,7 @@ def plot_component(ctx):
                     edgecolor=colors[0],
                     alpha=0.16,
                     linewidth=2,
-                    label=r"Circle")
+                    label='圆 (Circle)')
     ax.add_patch(circle)
 
     theta = np.linspace(0.0, 2.0 * np.pi, 400)
@@ -354,7 +354,7 @@ def plot_component(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
               alpha=0.16, label=r"$\triangle OAB$"),
         Patch(facecolor="yellow", edgecolor="none",
@@ -440,7 +440,7 @@ def plot_component_inside(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
               alpha=0.16, label=r"$\triangle OAB$"),
         Patch(facecolor="yellow", edgecolor="none",
@@ -540,11 +540,11 @@ def plot_component_outside_no_cross(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
               alpha=0.16, label=r"$\triangle OAB$"),
         Patch(facecolor="yellow", edgecolor="none",
-              alpha=0.89, label=r"Sector"),
+              alpha=0.89, label='扇形 (Sector)'),
         Line2D([0], [0], color=colors[1], linewidth=1.4,
                label=r"$O\to A\to B$"),
     ]
@@ -647,7 +647,7 @@ def plot_component_outside_cross(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
               alpha=0.16, label=r"$\triangle OAB$"),
         Patch(facecolor="yellow", edgecolor="none",
@@ -750,7 +750,7 @@ def plot_component_one_inside(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
               alpha=0.16, label=r"$\triangle OAB$"),
         Patch(facecolor="yellow", edgecolor="none",
@@ -829,9 +829,9 @@ def plot_case1(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
-              alpha=0.16, label=r"Triangle $T$"),
+              alpha=0.16, label='三角形 (Triangle) $T$'),
         Patch(facecolor="yellow", edgecolor="none",
               alpha=0.89, label=r"$T\cap C=T$"),
         *geometry_legend_handles(circle_center, radius, triangle_points),
@@ -921,9 +921,9 @@ def plot_case2(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
-              alpha=0.16, label=r"Triangle $T$"),
+              alpha=0.16, label='三角形 (Triangle) $T$'),
         Patch(facecolor="yellow", edgecolor="none",
               alpha=0.89, label=r"$T\cap C$"),
         *geometry_legend_handles(circle_center, radius, triangle_points),
@@ -1027,9 +1027,9 @@ def plot_case3(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
-              alpha=0.16, label=r"Triangle $T$"),
+              alpha=0.16, label='三角形 (Triangle) $T$'),
         Patch(facecolor="yellow", edgecolor="none",
               alpha=0.89, label=r"$T\cap C$"),
         Line2D([0], [0], color="k", linewidth=2.3,
@@ -1132,9 +1132,9 @@ def plot_case4(ctx):
 
     handles = [
         Patch(facecolor=colors[0], edgecolor=colors[0],
-              alpha=0.16, label=r"Circle $C$"),
+              alpha=0.16, label='圆 (Circle) $C$'),
         Patch(facecolor=colors[2], edgecolor=colors[2],
-              alpha=0.16, label=r"Triangle $T$"),
+              alpha=0.16, label='三角形 (Triangle) $T$'),
         Patch(facecolor="yellow", edgecolor="none",
               alpha=0.89, label=r"$T\cap C$"),
         Line2D([0], [0], color="k", linewidth=2.3,

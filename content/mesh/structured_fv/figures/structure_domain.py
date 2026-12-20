@@ -22,11 +22,11 @@ def draw(ctx):
     fig, ax = plt.subplots(figsize=(7.5, 5), dpi=300)
 
     # 绘制正弦曲线
-    ax.plot(x, y, label=r'Boundary', color=colors[0], linewidth=2)
+    ax.plot(x, y, label='边界 (Boundary)', color=colors[0], linewidth=2)
     rect = Rectangle((0, 0), 5, 5,
                     facecolor=colors[0],
                     alpha=0.2,
-                    label=r'Domain')
+                    label='计算域 (Domain)')
     ax.add_patch(rect)
     # mathbb
     # mathcal

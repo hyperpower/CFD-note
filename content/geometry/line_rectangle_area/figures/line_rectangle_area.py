@@ -61,7 +61,7 @@ def draw(ctx):
                      edgecolor=colors[2],
                      alpha=0.00,
                      linewidth=2,
-                     label=r"Rectangle")
+                     label='矩形 (Rectangle)')
     ax.add_patch(rect)
 
     negative_patch = Rectangle((x1, y1), x2 - x1, y2 - y1,
@@ -97,7 +97,7 @@ def draw(ctx):
     if intersections:
         intersections = np.array(intersections)
         ax.plot(intersections[:, 0], intersections[:, 1],
-                "o", color="k", markersize=5, label=r"Intersections")
+                "o", color="k", markersize=5, label='交点 (Intersections)')
         for index, point in enumerate(intersections, start=1):
             dx = 0.09 if index == 1 else -0.12
             dy = -0.16 if index == 1 else 0.14
@@ -136,10 +136,10 @@ def draw(ctx):
     handles = [
         Patch(facecolor=colors[0], alpha=0.3, label=r"$R\cap\Omega^+$"),
         Patch(facecolor=colors[1], alpha=0.3, label=r"$R\cap\Omega^-$"),
-        Patch(facecolor=colors[2], edgecolor=colors[2], alpha=0.10, label=r"Rectangle"),
-        Line2D([0], [0], color="k", linewidth=2.2, label="Line " + r"$\phi=0$"),
+        Patch(facecolor=colors[2], edgecolor=colors[2], alpha=0.10, label='矩形 (Rectangle)'),
+        Line2D([0], [0], color="k", linewidth=2.2, label='直线 (Line) ' + r"$\phi=0$"),
         Line2D([0], [0], marker="o", color="k", linestyle="none",
-               markersize=5, label=r"Intersections"),
+               markersize=5, label='交点 (Intersections)'),
     ]
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(-0.1, 0.7),
               fontsize=12)

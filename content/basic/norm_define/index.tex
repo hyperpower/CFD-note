@@ -1,15 +1,15 @@
-\section{Definition of Norm}
+\section{范数定义 (Definition of Norm)}
 \label{sec:norm_define}
 
-\subsection{Vector Norm}
+\subsection{向量范数 (Vector Norm)}
 
-Below are the definitions of the \textbf{$L_1$ norm} (1-norm), \textbf{$L_2$ norm} (2-norm), and \textbf{$L_\infty$ norm} (infinity norm) for an $n$-dimensional vector $x = (x_1, x_2, \dots, x_n)$.
+对于 $n$ 维向量 $x = (x_1, x_2, \dots, x_n)$，下面给出 \textbf{$L_1$ 范数 ($L_1$ norm)}、\textbf{$L_2$ 范数 ($L_2$ norm)}和 \textbf{$L_\infty$ 范数 (infinity norm)}的定义。
 
-\subsubsection{1-Norm (Manhattan Norm)}
+\subsubsection{1 范数 (1-Norm)，又称曼哈顿范数 (Manhattan Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The sum of the absolute values of the vector’s components:
+\item \textbf{定义 (Definition)}：
+向量各分量绝对值之和：
 \end{itemize}
 
 \begin{equation}
@@ -18,15 +18,15 @@ The sum of the absolute values of the vector’s components:
 \end{equation}
 
 \begin{itemize}
-\item \textbf{Explanation}:
-The $L_1$ norm represents the total “distance” traveled along the coordinate axes.
+\item \textbf{说明 (Explanation)}：
+$L_1$ 范数表示沿坐标轴方向移动的总“距离”。
 \end{itemize}
 
-\subsubsection{2-Norm (Euclidean Norm)}
+\subsubsection{2 范数 (2-Norm)，又称欧几里得范数 (Euclidean Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The square root of the sum of the squared components:
+\item \textbf{定义 (Definition)}：
+各分量平方和的平方根：
 \end{itemize}
 
 \begin{equation}
@@ -35,16 +35,15 @@ The square root of the sum of the squared components:
 \end{equation}
 
 \begin{itemize}
-\item \textbf{Explanation}:
-The $L_2$ norm represents the straight-line distance from the origin to the vector’s endpoint in Euclidean space,
-making it the most commonly used geometric distance measure.
+\item \textbf{说明 (Explanation)}：
+$L_2$ 范数表示欧几里得空间 (Euclidean space) 中从原点到向量终点的直线距离，是常用的几何距离度量。
 \end{itemize}
 
-\subsubsection{Infinity Norm (Maximum Norm)}
+\subsubsection{无穷范数 (Infinity Norm)，又称最大范数 (Maximum Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The maximum absolute value among the vector’s components:
+\item \textbf{定义 (Definition)}：
+向量各分量绝对值中的最大值：
 \end{itemize}
 
 \begin{equation}
@@ -53,28 +52,28 @@ The maximum absolute value among the vector’s components:
 \end{equation}
 
 \begin{itemize}
-\item \textbf{Explanation}:
-The $L_\infty$ norm reflects the “most extreme” component of the vector, indicating its maximum magnitude in any single direction.
+\item \textbf{说明 (Explanation)}：
+$L_\infty$ 范数反映向量中绝对值最大的分量，即任一单独方向上的最大幅值。
 \end{itemize}
 
-\subsubsection{Vector Norm Summary}
+\subsubsection{向量范数汇总 (Vector Norm Summary)}
 
 \begin{notetable}{3}{}
-Norm & Formula & Meaning \\
-$L_1$ Norm & $\sum_{i=1}^n |x_i|$ & Sum of absolute values \\
-$L_2$ Norm & $\sqrt{\sum_{i=1}^n x_i^2}$ & Euclidean distance \\
-$L_\infty$ Norm & $\max_i |x_i|$ & Maximum absolute value
+范数 & 公式 & 含义 \\
+$L_1$ 范数 & $\sum_{i=1}^n |x_i|$ & 绝对值之和 \\
+$L_2$ 范数 & $\sqrt{\sum_{i=1}^n x_i^2}$ & 欧几里得距离 (Euclidean distance) \\
+$L_\infty$ 范数 & $\max_i |x_i|$ & 最大绝对值
 \end{notetable}
 
-\subsection{Matrix Norm Definitions}
+\subsection{矩阵范数定义 (Matrix Norm Definitions)}
 
-Below are the definitions of some commonly used matrix norms for an $m \times n$ matrix $A = [a_{ij}]$.
+对于 $m \times n$ 矩阵 $A = [a_{ij}]$，下面给出几种常用矩阵范数的定义。
 
-\subsubsection{1-Norm (Column Sum Norm)}
+\subsubsection{1 范数 (1-Norm)，又称列和范数 (Column Sum Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The maximum absolute column sum of the matrix:
+\item \textbf{定义 (Definition)}：
+矩阵各列元素绝对值之和的最大值：
 \end{itemize}
 
 \begin{equation}
@@ -83,15 +82,15 @@ The maximum absolute column sum of the matrix:
 \end{equation}
 
 \begin{itemize}
-\item \textbf{Explanation}:
-This norm calculates the largest sum of absolute values across all columns, treating the matrix as a linear operator.
+\item \textbf{说明 (Explanation)}：
+该范数将矩阵视为线性算子 (linear operator)，计算所有列中元素绝对值之和的最大值。
 \end{itemize}
 
-\subsubsection{2-Norm (Spectral Norm)}
+\subsubsection{2 范数 (2-Norm)，又称谱范数 (Spectral Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The largest singular value of the matrix:
+\item \textbf{定义 (Definition)}：
+矩阵的最大奇异值 (singular value)：
 \end{itemize}
 
 \begin{equation}
@@ -99,18 +98,18 @@ The largest singular value of the matrix:
 \label{eq:norm2-m}
 \end{equation}
 
-where $\sigma_{\max}(A)$ is the maximum singular value from the SVD of $A$.
+其中，$\sigma_{\max}(A)$ 是矩阵 $A$ 经奇异值分解 (singular value decomposition，SVD) 得到的最大奇异值。
 
 \begin{itemize}
-\item \textbf{Explanation}:
-This norm measures the maximum “stretching” of a unit vector by the matrix, computed via singular value decomposition.
+\item \textbf{说明 (Explanation)}：
+该范数衡量矩阵对单位向量的最大“拉伸”程度，可通过奇异值分解计算。
 \end{itemize}
 
-\subsubsection{Infinity Norm (Row Sum Norm)}
+\subsubsection{无穷范数 (Infinity Norm)，又称行和范数 (Row Sum Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The maximum absolute row sum of the matrix:
+\item \textbf{定义 (Definition)}：
+矩阵各行元素绝对值之和的最大值：
 \end{itemize}
 
 \begin{equation}
@@ -119,15 +118,15 @@ The maximum absolute row sum of the matrix:
 \end{equation}
 
 \begin{itemize}
-\item \textbf{Explanation}:
-This norm calculates the largest sum of absolute values across all rows, dual to the 1-norm.
+\item \textbf{说明 (Explanation)}：
+该范数计算所有行中元素绝对值之和的最大值，与 1 范数互为对偶。
 \end{itemize}
 
-\subsubsection{Frobenius Norm}
+\subsubsection{弗罗贝尼乌斯范数 (Frobenius Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The square root of the sum of squared elements:
+\item \textbf{定义 (Definition)}：
+矩阵元素平方和的平方根：
 \end{itemize}
 
 \begin{equation}
@@ -136,34 +135,31 @@ The square root of the sum of squared elements:
 \end{equation}
 
 \begin{itemize}
-\item \textbf{Explanation}:
-This norm treats the matrix as a flattened vector and computes its Euclidean length.
+\item \textbf{说明 (Explanation)}：
+该范数将矩阵展平成向量，再计算其欧几里得长度。
 \end{itemize}
 
-\subsubsection{Matrix Norm Summary Table}
+\subsubsection{矩阵范数汇总表 (Matrix Norm Summary Table)}
 
 \begin{notetable}{2}{}
-Norm & Formula \\
-1-Norm & $\max_{j} \sum_{i=1}^m |a_{ij}|$ \\
-2-Norm & $\sigma_{\max}(A)$ \\
-Infinity Norm & $\max_{i} \sum_{j=1}^n |a_{ij}|$ \\
-Frobenius & $\sqrt{\sum_{i=1}^m \sum_{j=1}^n |a_{ij}|^2}$
+范数 & 公式 \\
+1 范数 & $\max_{j} \sum_{i=1}^m |a_{ij}|$ \\
+2 范数 & $\sigma_{\max}(A)$ \\
+无穷范数 & $\max_{i} \sum_{j=1}^n |a_{ij}|$ \\
+弗罗贝尼乌斯范数 & $\sqrt{\sum_{i=1}^m \sum_{j=1}^n |a_{ij}|^2}$
 \end{notetable}
 
-\subsection{Norm definitions in Finite Volume Mesh}
+\subsection{有限体积网格中的范数定义 (Norm Definitions in Finite Volume Mesh)}
 
-Finite Volume Mesh definition can be found in Section~\ref{sec:structured_fv}.
-The definitions can be found in \cite{Devendran2017}.
+有限体积网格 (finite volume mesh) 的定义参见第~\ref{sec:structured_fv}~节，范数定义参见文献 \cite{Devendran2017}。
 
-Given a computational domain $\Omega$ whose resolution is $h$,
-$V_i$ is cell volume.
-$V_{\Omega}$ is the volume of the whole domain.
+给定计算域 (computational domain) $\Omega$，其分辨率为 $h$。$V_i$ 为单元体积，$V_{\Omega}$ 为整个计算域的体积。
 
-\subsubsection{1-Norm}
+\subsubsection{1 范数 (1-Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The average absolute sum of the whole control volumes.
+\item \textbf{定义 (Definition)}：
+所有控制体 (control volume) 内误差绝对值的体积加权平均值。
 \end{itemize}
 
 \begin{equation}
@@ -171,11 +167,11 @@ The average absolute sum of the whole control volumes.
 \label{norm1}
 \end{equation}
 
-\subsubsection{2-Norm}
+\subsubsection{2 范数 (2-Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The square root of the average of the squared error in control volumes
+\item \textbf{定义 (Definition)}：
+控制体内误差平方的体积加权平均值的平方根。
 \end{itemize}
 
 \begin{equation}
@@ -184,11 +180,11 @@ The square root of the average of the squared error in control volumes
 \label{eq:norm2}
 \end{equation}
 
-\subsubsection{Infinity Norm}
+\subsubsection{无穷范数 (Infinity Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The maximum absolute error in the domain
+\item \textbf{定义 (Definition)}：
+计算域内的最大绝对误差。
 \end{itemize}
 
 \begin{equation}
@@ -196,13 +192,13 @@ The maximum absolute error in the domain
 \label{eq:norminf}
 \end{equation}
 
-\subsection{Norm definitions in Finite Difference Mesh}
+\subsection{有限差分网格中的范数定义 (Norm Definitions in Finite Difference Mesh)}
 
-\subsubsection{1-Norm}
+\subsubsection{1 范数 (1-Norm)}
 
 \begin{itemize}
-\item \textbf{Definition}:
-The average absolute sum of the whole vertex.
+\item \textbf{定义 (Definition)}：
+所有网格顶点误差绝对值的平均值。
 \end{itemize}
 
 \begin{equation}

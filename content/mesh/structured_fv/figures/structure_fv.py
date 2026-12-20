@@ -19,11 +19,11 @@ def draw(ctx):
 
     fig, ax = plt.subplots(figsize=(7.5, 5), dpi=300)
 
-    ax.plot(x, y, label=r'Boundary', color=colors[0], linewidth=2)
+    ax.plot(x, y, label='边界 (Boundary)', color=colors[0], linewidth=2)
     rect = Rectangle((0, 0), 5, 5,
                     facecolor=colors[0],
                     alpha=0.2,
-                    label=r'Domain')
+                    label='计算域 (Domain)')
     ax.add_patch(rect)
     # mathbb
     # mathcal
@@ -44,7 +44,7 @@ def draw(ctx):
     rectv = Rectangle((1, 1), 1, 1,
                     facecolor=colors[2],
                     alpha=0.4,
-                    label=r'Control Volume')
+                    label='控制体 (Control Volume)')
     ax.add_patch(rectv)
     #center point
     xn = [1.5]
@@ -60,7 +60,7 @@ def draw(ctx):
 
     bvx = [1, 1, 2, 2, 1]
     bvy = [1, 2, 2, 1, 1]
-    ax.plot(bvx, bvy, label="Control Volume\nBoundary", color=colors[1], linewidth=2)
+    ax.plot(bvx, bvy, label='控制体边界\n(Control Volume Boundary)', color=colors[1], linewidth=2)
 
     ax.set_xlabel(r'$x$', fontsize=16)
     ax.set_ylabel(r'$y$', fontsize=16)

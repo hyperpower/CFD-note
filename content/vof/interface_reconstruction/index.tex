@@ -1,18 +1,18 @@
-\section{Interface Reconstruction}
+\section{界面重构 (Interface Reconstruction)}
 \label{sec:interface_reconstruction}
 
-In VOF/PLIC methods the interface is approximated in each cut cell by a portion of a straight line defined by the equation
+在流体体积法 (Volume of Fluid，VOF) 的分段线性界面重构 (Piecewise Linear Interface Calculation，PLIC) 方法中，每个界面单元 (cut cell) 内的界面由一段直线近似，其方程为
 
 \begin{equation}
 \mathbf{n}\cdot\mathbf{x}=\alpha
 \label{eq:line-equation}
 \end{equation}
 
-where $\mathbf{n}$ is the normal vector of the interface and $\alpha$ is a constant. The area of the portion of the line that lies within the cell is equal to the volume fraction of the cell.
+其中，$\mathbf{n}$ 是界面法向量 (normal vector)，$\alpha$ 是常数。原文称单元内直线部分的面积等于该单元的体积分数 (volume fraction)。
 
-The determination of \eqref{eq:line-equation} is basically a two step procedure:
+确定式~\eqref{eq:line-equation} 主要分为两个步骤：
 
 \begin{enumerate}
-\item Determine the normal vector $\mathbf{n}$.
-\item Determine the constant $\alpha$ such that the area of the portion of the line that lies within the cell is equal to the volume fraction (C) of the cell.
+\item 确定法向量 $\mathbf{n}$。
+\item 确定常数 $\alpha$，使单元内直线部分的面积等于单元体积分数 (volume fraction) $C$。
 \end{enumerate}
