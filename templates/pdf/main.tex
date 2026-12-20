@@ -1,5 +1,13 @@
 \documentclass[a4paper,oneside,openany,fontset=fandol,12pt]{zhbook}
 % Paths are relative to build/pdf/source, where latexmk runs.
+\setmainfont{NotoSerifSC-Regular.ttf}[
+  Path=../../../fonts/,
+  BoldFont=NotoSerifSC-Bold.ttf,
+  ItalicFont=NotoSerifSC-Regular.ttf,
+  ItalicFeatures={FakeSlant=0.2},
+  BoldItalicFont=NotoSerifSC-Bold.ttf,
+  BoldItalicFeatures={FakeSlant=0.2}
+]
 \setCJKmainfont{NotoSerifSC-Regular.ttf}[Path=../../../fonts/,BoldFont=NotoSerifSC-Bold.ttf]
 \setCJKsansfont{NotoSansSC-Regular.ttf}[Path=../../../fonts/,BoldFont=NotoSansSC-Bold.ttf]
 \setCJKfamilyfont{zhsong}{NotoSerifSC-Regular.ttf}[Path=../../../fonts/,BoldFont=NotoSerifSC-Bold.ttf]
@@ -10,6 +18,10 @@
 \newCJKfontfamily\headingCJKSansSemi[Path=../../../fonts/,BoldFont=NotoSansSC-SemiBold.ttf]{NotoSansSC-SemiBold.ttf}
 \newfontfamily\headingSerifSemi[Path=../../../fonts/,BoldFont=NotoSerifSC-SemiBold.ttf]{NotoSerifSC-SemiBold.ttf}
 \newCJKfontfamily\headingCJKSerifSemi[Path=../../../fonts/,BoldFont=NotoSerifSC-SemiBold.ttf]{NotoSerifSC-SemiBold.ttf}
+\newfontfamily\figureCaptionLatin[Path=../../../fonts/]{NotoSansSC-Regular.ttf}
+\newCJKfontfamily\figureCaptionCJK[Path=../../../fonts/]{NotoSansSC-Regular.ttf}
+\DeclareCaptionFont{notosansregular}{\figureCaptionLatin\figureCaptionCJK\mdseries}
+\captionsetup[figure]{font+=notosansregular}
 \ctexset{
   chapter/format = \linespread{1.0}\headingSans\heiti\bfseries\chapfont\centering,
   section/format = \linespread{1.0}\headingSansSemi\headingCJKSansSemi\bfseries\zihao{-3}\raggedright,
@@ -19,6 +31,26 @@
   subparagraph/format = \headingSerifSemi\headingCJKSerifSemi\bfseries\normalsize
 }
 \geometry{margin=25mm}
+% Match the header rule to the final text block after geometry is configured.
+\AtBeginDocument{\setlength{\headwidth}{\textwidth}}
+\newfontfamily\headerLatinFont[Path=../../../fonts/]{Fangzheng-FangSong.TTF}
+\newCJKfontfamily\headerCJKFont[Path=../../../fonts/]{Fangzheng-FangSong.TTF}
+\newfontfamily\pageNumberFont[Path=../../../fonts/]{NotoSerifSC-Regular.ttf}
+\newcommand{\pageNumberStyle}{{\pageNumberFont\zihao{5}\rule[0.45ex]{1em}{0.4pt}\enspace\thepage\enspace\rule[0.45ex]{1em}{0.4pt}}}
+\fancypagestyle{main}{%
+  \fancyhf{}%
+  \fancyhead[L]{\headerLatinFont\headerCJKFont\zihao{5}\nouppercase{\leftmark}}%
+  \fancyfoot[C]{\pageNumberStyle}%
+  \renewcommand{\headrulewidth}{0.5pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\pageNumberStyle}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\pagestyle{main}
 \usepackage{placeins}
 \usepackage{setspace}
 \onehalfspacing
@@ -26,6 +58,7 @@
 \makeindex
 \definecolor{ink}{HTML}{14476B}
 \hypersetup{colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\newcommand{\eqfullref}[1]{\hyperref[#1]{公式(\ref*{#1})}}
 \setcounter{tocdepth}{1}
 \raggedbottom
 \newenvironment{notetable}[2]{\begin{center}\if\relax\detokenize{#2}\relax\else\refstepcounter{table}Table~\thetable. #2\fi\par\medskip

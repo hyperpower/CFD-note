@@ -1,4 +1,6 @@
 import argparse
+import os
+from pathlib import Path
 import shutil
 import subprocess
 import webbrowser
@@ -11,6 +13,18 @@ def check_log(path):
     for line in log.splitlines():
         if line.startswith(("Missing character:", "! ")) or "undefined references" in line or "multiply defined" in line:
             raise RuntimeError(f"{path}: {line}")
+
+
+def open_pdf(path):
+    candidates = [os.environ.get("SUMATRA_PDF"), shutil.which("SumatraPDF.exe")]
+    for root in (os.environ.get("LOCALAPPDATA"), str(Path.home() / "AppData" / "Local"),
+                 os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)")):
+        if root:
+            candidates.append(str(Path(root) / "SumatraPDF" / "SumatraPDF.exe"))
+    viewer = next((Path(p) for p in candidates if p and Path(p).is_file()), None)
+    if viewer is None:
+        raise FileNotFoundError("SumatraPDF.exe not found; set SUMATRA_PDF to its full path")
+    subprocess.Popen([str(viewer), str(path)])
 
 
 def build(target):
@@ -36,4 +50,7 @@ if __name__ == "__main__":
         output = build(name)
         print(output)
         if args.open:
-            webbrowser.open(output.as_uri())
+            if name == "pdf":
+                open_pdf(output)
+            else:
+                webbrowser.open(output.as_uri())

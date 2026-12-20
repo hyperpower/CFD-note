@@ -49,5 +49,5 @@ class PreprocessorTests(unittest.TestCase):
             text += render(article.read_text(encoding="utf8"), validate)
         labels = Counter(re.findall(r"\\(?:label|bibitem)\{([^}]+)\}", text))
         self.assertFalse([k for k, n in labels.items() if n > 1])
-        refs = set(re.findall(r"\\(?:eqref|ref|cite)\{([^}]+)\}", text))
+        refs = set(re.findall(r"\\(?:eqfullref|eqref|ref|cite)\{([^}]+)\}", text))
         self.assertFalse(refs.difference(labels))
