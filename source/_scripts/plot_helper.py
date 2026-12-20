@@ -1,4 +1,5 @@
 import math
+import numpy as np
 from env_para import *
 
 def plot_coordinate_2d(
@@ -79,6 +80,30 @@ def plot_coordinate_3d_projected(
         ha="right",
         va="bottom",
     )
+
+
+def add_short_arrow(ax, start, end, offset_sign=1.0, color="k"):
+    start = np.asarray(start, dtype=float)
+    end = np.asarray(end, dtype=float)
+    tangent = end - start
+    length = np.linalg.norm(tangent)
+    if length == 0.0:
+        return
+
+    tangent = tangent / length
+    normal = np.array([-tangent[1], tangent[0]])
+    midpoint = 0.5 * (start + end) + offset_sign * 0.04 * normal
+    half_length = 0.13
+    p0 = midpoint - half_length * tangent
+    p1 = midpoint + half_length * tangent
+    ax.annotate("",
+                xy=p1,
+                xytext=p0,
+                arrowprops=dict(arrowstyle="->",
+                                color=color,
+                                linewidth=1.35,
+                                shrinkA=0.0,
+                                shrinkB=0.0))
 
 
 def sub(p1, p0):

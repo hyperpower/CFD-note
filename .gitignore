@@ -30,7 +30,10 @@ build/
 .ipynb_checkpoints/
 
 # IDE and OS files
-.vscode/
+.vscode/*
+!.vscode/
+!.vscode/tasks.json
+!.vscode/keybindings.json
 .idea/
 .DS_Store
 Thumbs.db

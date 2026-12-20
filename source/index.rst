@@ -8,15 +8,18 @@ CFD-note
 
 .. toctree::
    :maxdepth: 1
+   :numbered:
    :caption: Contents:
 
    basic/norm_define
-   geometry/circle_rectangel_area
+   geometry/circle_rectangle_area
+   geometry/circle_triangle_area
    geometry/ellipse_rectangle_area
    geometry/line_rectangle_area
    geometry/rectangle_recatangle_area
    mesh/structured_fv
    vof/interface_reconstruction
+   vof/interface_advection
    equations/poisson
    appendix/list_maclaurin_series
    _examples/rst_example

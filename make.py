@@ -76,10 +76,30 @@ if __name__ == '__main__':
         action="store_true",
         help="Open build/index.html without rebuilding.",
     )
+    parser.add_argument(
+        "--doc-only",
+        action="store_true",
+        help="Build documentation without running Python files in fig_script directories.",
+    )
+    parser.add_argument(
+        "--plot-only",
+        action="store_true",
+        help="Run Python files in fig_script directories without building documentation.",
+    )
     args = parser.parse_args()
 
     if args.open:
         sys.exit(open_html_home(_CUR_))
 
-    pre_build(_CUR_)
+    if args.doc_only and args.plot_only:
+        parser.error("--doc-only and --plot-only cannot be used together.")
+
+    if args.plot_only:
+        pre_build(_CUR_)
+        sys.exit(0)
+
+    if args.doc_only:
+        print("Skip fig_script plotting step.")
+    else:
+        pre_build(_CUR_)
     build_doc(_CUR_)
