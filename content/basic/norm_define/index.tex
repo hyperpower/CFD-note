@@ -1,0 +1,211 @@
+\section{Definition of Norm}
+\label{sec:norm_define}
+
+\subsection{Vector Norm}
+
+Below are the definitions of the \textbf{$L_1$ norm} (1-norm), \textbf{$L_2$ norm} (2-norm), and \textbf{$L_\infty$ norm} (infinity norm) for an $n$-dimensional vector $x = (x_1, x_2, \dots, x_n)$.
+
+\subsubsection{1-Norm (Manhattan Norm)}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The sum of the absolute values of the vector’s components:
+\end{itemize}
+
+\begin{equation}
+\|x\|_1 = \sum_{i=1}^n |x_i|
+\label{eq:norm1_v}
+\end{equation}
+
+\begin{itemize}
+\item \textbf{Explanation}:
+The $L_1$ norm represents the total “distance” traveled along the coordinate axes.
+\end{itemize}
+
+\subsubsection{2-Norm (Euclidean Norm)}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The square root of the sum of the squared components:
+\end{itemize}
+
+\begin{equation}
+\|x\|_2 = \sqrt{\sum_{i=1}^n x_i^2}
+\label{eq:norm2-v}
+\end{equation}
+
+\begin{itemize}
+\item \textbf{Explanation}:
+The $L_2$ norm represents the straight-line distance from the origin to the vector’s endpoint in Euclidean space,
+making it the most commonly used geometric distance measure.
+\end{itemize}
+
+\subsubsection{Infinity Norm (Maximum Norm)}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The maximum absolute value among the vector’s components:
+\end{itemize}
+
+\begin{equation}
+\|x\|_\infty = \max_{i} |x_i|
+\label{eq:norminf-v}
+\end{equation}
+
+\begin{itemize}
+\item \textbf{Explanation}:
+The $L_\infty$ norm reflects the “most extreme” component of the vector, indicating its maximum magnitude in any single direction.
+\end{itemize}
+
+\subsubsection{Vector Norm Summary}
+
+\begin{notetable}{3}{}
+Norm & Formula & Meaning \\
+$L_1$ Norm & $\sum_{i=1}^n |x_i|$ & Sum of absolute values \\
+$L_2$ Norm & $\sqrt{\sum_{i=1}^n x_i^2}$ & Euclidean distance \\
+$L_\infty$ Norm & $\max_i |x_i|$ & Maximum absolute value
+\end{notetable}
+
+\subsection{Matrix Norm Definitions}
+
+Below are the definitions of some commonly used matrix norms for an $m \times n$ matrix $A = [a_{ij}]$.
+
+\subsubsection{1-Norm (Column Sum Norm)}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The maximum absolute column sum of the matrix:
+\end{itemize}
+
+\begin{equation}
+\|A\|_1 = \max_{j} \sum_{i=1}^m |a_{ij}|
+\label{eq:norm1-m}
+\end{equation}
+
+\begin{itemize}
+\item \textbf{Explanation}:
+This norm calculates the largest sum of absolute values across all columns, treating the matrix as a linear operator.
+\end{itemize}
+
+\subsubsection{2-Norm (Spectral Norm)}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The largest singular value of the matrix:
+\end{itemize}
+
+\begin{equation}
+\|A\|_2 = \sigma_{\max}(A)
+\label{eq:norm2-m}
+\end{equation}
+
+where $\sigma_{\max}(A)$ is the maximum singular value from the SVD of $A$.
+
+\begin{itemize}
+\item \textbf{Explanation}:
+This norm measures the maximum “stretching” of a unit vector by the matrix, computed via singular value decomposition.
+\end{itemize}
+
+\subsubsection{Infinity Norm (Row Sum Norm)}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The maximum absolute row sum of the matrix:
+\end{itemize}
+
+\begin{equation}
+\|A\|_\infty = \max_{i} \sum_{j=1}^n |a_{ij}|
+\label{eq:norminf-m}
+\end{equation}
+
+\begin{itemize}
+\item \textbf{Explanation}:
+This norm calculates the largest sum of absolute values across all rows, dual to the 1-norm.
+\end{itemize}
+
+\subsubsection{Frobenius Norm}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The square root of the sum of squared elements:
+\end{itemize}
+
+\begin{equation}
+\|A\|_F = \sqrt{\sum_{i=1}^m \sum_{j=1}^n |a_{ij}|^2}
+\label{eq:norminf-f}
+\end{equation}
+
+\begin{itemize}
+\item \textbf{Explanation}:
+This norm treats the matrix as a flattened vector and computes its Euclidean length.
+\end{itemize}
+
+\subsubsection{Matrix Norm Summary Table}
+
+\begin{notetable}{2}{}
+Norm & Formula \\
+1-Norm & $\max_{j} \sum_{i=1}^m |a_{ij}|$ \\
+2-Norm & $\sigma_{\max}(A)$ \\
+Infinity Norm & $\max_{i} \sum_{j=1}^n |a_{ij}|$ \\
+Frobenius & $\sqrt{\sum_{i=1}^m \sum_{j=1}^n |a_{ij}|^2}$
+\end{notetable}
+
+\subsection{Norm definitions in Finite Volume Mesh}
+
+Finite Volume Mesh definition can be found in Section~\ref{sec:structured_fv}.
+The definitions can be found in \cite{Devendran2017}.
+
+Given a computational domain $\Omega$ whose resolution is $h$,
+$V_i$ is cell volume.
+$V_{\Omega}$ is the volume of the whole domain.
+
+\subsubsection{1-Norm}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The average absolute sum of the whole control volumes.
+\end{itemize}
+
+\begin{equation}
+\|E\|_1=\frac{1}{V_{\Omega}} \int_{\Omega}\left|E_i\right| d V=\frac{1}{V_{\Omega}} \sum_{i \in \Omega}\left|E_i\right| V_i
+\label{norm1}
+\end{equation}
+
+\subsubsection{2-Norm}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The square root of the average of the squared error in control volumes
+\end{itemize}
+
+\begin{equation}
+\|E\|_2=\left(\frac{1}{V_{\Omega}} \int_{\Omega}\left|E_i\right|^2 d V\right)^{\frac{1}{2}}
+=\left(\frac{1}{V_{\Omega}} \sum_{i \in \Omega}\left|E_i\right|^2V_i\right)^{\frac{1}{2}}
+\label{eq:norm2}
+\end{equation}
+
+\subsubsection{Infinity Norm}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The maximum absolute error in the domain
+\end{itemize}
+
+\begin{equation}
+\|E\|_{\infty}=\max _{i \in \Omega}\left|E_i\right|
+\label{eq:norminf}
+\end{equation}
+
+\subsection{Norm definitions in Finite Difference Mesh}
+
+\subsubsection{1-Norm}
+
+\begin{itemize}
+\item \textbf{Definition}:
+The average absolute sum of the whole vertex.
+\end{itemize}
+
+\begin{equation}
+\|E\|_1=\frac{1}{n} \sum_{i \in n}\left|E_i\right|
+\label{eq:fd_norm1}
+\end{equation}

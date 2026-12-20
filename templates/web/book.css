@@ -1,0 +1,31 @@
+body {
+  color-scheme: light;
+  max-width: 52rem;
+  margin: auto;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+  color: #203243;
+  background: white;
+  font: 17px/1.78 system-ui, "Microsoft YaHei", sans-serif;
+}
+a { color: #096994; text-decoration: none }
+a:hover { text-decoration: underline }
+nav { display:flex; gap:1.4rem; border-block: 1px solid #d9e3ec; padding:.65rem 0; font-size:.92rem }
+nav a:first-child { margin-right:auto; font-weight:700 }
+h2,h3,h4,h5 { line-height:1.35; margin:1.65em 0 .7em; color:#123e62 }
+h2 { font-size:2rem }
+h3 { border-bottom:1px solid #dce7ec; padding-bottom:.4em; font-size:1.45rem }
+h4 { font-size:1.16rem }
+h5 { font-size:1rem }
+.titlemark { color:#337795; margin-right:.5rem }
+h2 .titlemark { font-size:.9rem; text-transform:uppercase; letter-spacing:.12em }
+p.indent, p.noindent { text-indent:0; margin:.65em 0 }
+p:empty { display:none }
+figure.figure { margin:2rem auto; max-width:100% }
+figure img { width:min(100%, 39rem); height:auto }
+figcaption.caption { margin:.6rem auto; text-indent:0; font-size:.92rem; color:#435d71 }
+.mathjax-env,.mathjax-block,div.tabular { overflow-x:auto; padding:.15em 0 }
+table { border-collapse:collapse }
+td { border-bottom:1px solid #d9e3ec; padding:.6em }
+.chapterToc { display:inline-block; margin-top:1rem; font-size:1.2rem; font-weight:650 }
+.sectionToc { display:inline-block; margin-left:1.4rem }
+@media(max-width:580px) { body { font-size:16px } h2 { font-size:1.55rem } nav { gap:.8rem } }

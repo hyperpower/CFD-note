@@ -1,0 +1,8 @@
+font.family: sans-serif
+font.size: 12
+mathtext.fontset: cm
+lines.linewidth: 2
+savefig.bbox: tight
+savefig.dpi: 150
+svg.fonttype: path
+axes.prop_cycle: cycler('color', ['05A6F0', 'F35325', '81BC06', 'FFBA08', '986DBF'])

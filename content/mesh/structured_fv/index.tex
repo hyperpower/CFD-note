@@ -1,0 +1,25 @@
+\section{Cell-Centered Structured Grid}
+\label{sec:structured_fv}
+
+Define a two-dimensional region in the real number space,
+where the region is denoted by $\Omega$ and
+its boundary is denoted by $\Gamma$, see \ref{fig-dd}.
+
+\pyfigure{figures/structure_domain.py}
+    {Domain and boundary define}
+    {fig-dd}
+
+Structure grid is defined as a grid with a regular topological structure,
+where the grid points are arranged in an orderly manner
+and can typically be uniquely identified
+using a logical two- or three-dimensional coordinate system
+(e.g., $i,j,k$).
+In other words, the cells or control volumes
+(such as quadrilaterals in 2D,  see \ref{fig-cell}, or hexahedrons in 3D)
+in a structured grid are organized
+in a systematic row-and-column fashion,
+with well-defined geometric relationships between neighboring cells.
+
+\pyfigure{figures/structure_fv.py}
+    {Structured Grid and cells definition}
+    {fig-cell}

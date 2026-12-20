@@ -1,6 +1,6 @@
-# Sphinx build output
+# Generated documents and figures
 build/
-source/**/fig/
+examples/eno/fig/*.pdf
 
 # Python cache and bytecode
 __pycache__/

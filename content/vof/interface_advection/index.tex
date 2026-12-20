@@ -1,0 +1,30 @@
+\section{Interface Advection}
+\label{sec:interface_advection}
+
+The volume fraction function C is passively advected by the flow field. The advection equation for C is given by:
+
+\begin{equation}
+\frac{\partial C}{\partial t} + \nabla \cdot (\mathbf{u} C) = 0
+\end{equation}
+
+where $\mathbf{u}$ is the velocity field. Moreover, if the flow is incompressible, i.e., $\nabla \cdot \mathbf{u} = 0$, the advection equation can be rewritten as:
+
+\begin{equation}
+\frac{\partial C}{\partial t} + \mathbf{u} \cdot \nabla C = 0
+\end{equation}
+
+VOF advection techniques are mainly divided in two categories: multidimensional (unsplit schemes) and one-dimensional (split) schemes.
+
+\subsection{Lagrangian scheme}
+
+The interface advection is performed separately along each spatial direction via operator splitting. The basic features of the algorithm are depicted
+
+\pyfigure[function=plot_velocity_flux]{figures/interface_advection.py}
+    {Velocity fluxes across the left and right faces of cell $(i,j)$.}
+    {fig:interface_advection_velocity_flux}
+
+\pyfigure[function=plot_volume_regions]{figures/interface_advection.py}
+    {Subcell volume regions used by the split interface advection scheme.}
+    {fig:interface_advection_volume_regions}
+
+\subsection{Eulerian scheme}

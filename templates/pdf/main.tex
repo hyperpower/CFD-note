@@ -1,0 +1,22 @@
+\documentclass[UTF8,oneside,openany,fontset=fandol,scheme=plain,11pt]{ctexbook}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,float,placeins,xcolor,hyperref}
+\definecolor{ink}{HTML}{14476B}
+\hypersetup{colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\ctexset{chapter={format=\raggedright\Huge\bfseries\color{ink}},
+section={format=\raggedright\Large\bfseries\color{ink}}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\newenvironment{notetable}[2]{\begin{center}\if\relax\detokenize{#2}\relax\else\refstepcounter{table}Table~\thetable. #2\fi\par\medskip
+\renewcommand{\arraystretch}{1.65}\begin{tabular}{*{#1}{l}}\toprule}
+{\tabularnewline\bottomrule\end{tabular}\end{center}}
+\title{\textcolor{ink}{\Huge\bfseries @TITLE@}}
+\author{Chengsi Zhou}
+\date{}
+\begin{document}
+\hypersetup{pageanchor=false}\maketitle\hypersetup{pageanchor=true}\frontmatter
+\tableofcontents\mainmatter
+@BODY@
+\end{document}

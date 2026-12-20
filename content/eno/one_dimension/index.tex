@@ -1,0 +1,36 @@
+\section{One Space Dimension}
+\subsection{Definition of One Space Dimension}
+	Given a grid
+	\[ a = x_{\frac{1}{2}} < x_{\frac{3}{2}} < ... < x_{N-\frac{1}{2}} < x_{N + \frac{1}{2}} = b \]
+
+	\pyfigure{figures/one_dim_define.py}{One-dimensional grid}{fig:one_dim_define}
+
+	We define
+\begin{description}
+	\item[Cells] \( I_i = [x_{i-\frac{1}{2}}, x_{i+\frac{1}{2}}]\)
+	\item[Cell centers] \( x_i = \frac{1}{2} (x_{i-\frac{1}{2}} + x_{i+\frac{1}{2}})\)
+	\item[Cell sizes] \( \Delta x = x_{i+\frac{1}{2}} - x_{i-\frac{1}{2}}\)
+\end{description}
+
+\subsection{Cell Averages}
+
+    Given the cell averages of a function \( v(x) \)
+    \[ \bar{v_i} \equiv \frac{1}{\Delta x_i}  \int_{x_{i-\frac{1}{2}}}^{x_{i+\frac{1}{2}}} v(\xi) d \xi\]
+    find a polynomial $p_i(x)$, of degree at most $k-1$, for each cell $I_i$. It is a $k$-th order accurate approximation to $v(x)$
+    \[v(x) = p_i(x) + O(\Delta x^k)\]
+    \[x \in I_i\]
+    \[i=1,...,N\]
+
+    \pyfigure{figures/vx_define.py}{Cell averages}{fig:vx_define}
+
+\subsection{One Dimensional Reconstruction}
+
+$p_i(x)$ gives approximations to the function $v(x)$ at the cell boundaries:
+
+\[ v^{-}_{i+\frac{1}{2}} \leftarrow p_i(x_{i+\frac{1}{2}}) = v(x_{i+\frac{1}{2}}) + O(\Delta x^k)\]
+
+\[ v^{+}_{i-\frac{1}{2}} \leftarrow p_i(x_{i-\frac{1}{2}}) = v(x_{i-\frac{1}{2}}) + O(\Delta x^k)\]
+
+\[ i = 1, ..., N\]
+
+\pyfigure{figures/vfmp_define.py}{Reconstructed boundary values}{fig:vfmp_define}

@@ -1,0 +1,36 @@
+title = "CFD-note"
+
+[[chapter]]
+id = "basic"
+title = "Mathematical Foundations"
+articles = ["norm_define"]
+
+[[chapter]]
+id = "geometry"
+title = "Computational Geometry"
+articles = ["circle_rectangle_area", "circle_triangle_area", "ellipse_rectangle_area", "line_rectangle_area", "rectangle_rectangle_area"]
+
+[[chapter]]
+id = "mesh"
+title = "Computational Mesh"
+articles = ["structured_fv"]
+
+[[chapter]]
+id = "vof"
+title = "Volume of Fluid"
+articles = ["interface_reconstruction", "interface_advection"]
+
+[[chapter]]
+id = "equations"
+title = "Governing Equations"
+articles = ["poisson"]
+
+[[chapter]]
+id = "eno"
+title = "Essentially Non-Oscillatory Schemes"
+articles = ["one_dimension"]
+
+[[chapter]]
+id = "appendix"
+title = "Appendix"
+articles = ["maclaurin_series"]

@@ -1,0 +1,70 @@
+\section{List of Maclaurin series of some common functions}
+\label{sec:maclaurin_series}
+
+\subsection{Exponential function}
+
+\begin{equation}
+\begin{aligned}
+e^x&=\sum_{n=0}^\infty\frac{x^n}{n!} \\
+   &=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots.
+\end{aligned}
+\end{equation}
+
+\subsection{Natural logarithm}
+
+\begin{equation}
+\begin{aligned}
+\ln(1-x)&=-\sum_{n=1}^\infty\frac{x^n}{n} \\
+        &=-x-\frac{x^2}{2}-\frac{x^3}{3}-\cdots,
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+\ln(1+x)&=\sum_{n=1}^\infty(-1)^{n+1}\frac{x^n}{n} \\
+        &=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots.
+\end{aligned}
+\end{equation}
+
+\subsection{Geometric series}
+
+\begin{equation}
+\frac{1}{1-x}=\sum_{n=0}^\infty x^n
+\end{equation}
+
+\begin{equation}
+\frac{1}{(1-x)^2}=\sum_{n=1}^\infty nx^{n-1}
+\end{equation}
+
+\begin{equation}
+\frac{1}{(1-x)^3}=\sum_{n=2}^\infty\frac{(n-1)n}{2}x^{n-2}.
+\end{equation}
+
+\subsection{Binomial series}
+
+Definition of binomial coefficients
+
+\begin{equation}
+\binom{\alpha}{n}=\prod_{k=1}^n\frac{\alpha-k+1}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}
+\end{equation}
+
+\begin{equation}
+(1+x)^\alpha=\sum_{n=0}^\infty\binom{\alpha}{n}x^n
+\end{equation}
+
+\subsection{Trigonometric functions}
+
+\begin{equation}
+\sin x=\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)!}x^{2n+1}=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\text{for all }x
+\end{equation}
+
+\begin{equation}
+\cos x=\sum_{n=0}^\infty\frac{(-1)^n}{(2n)!}x^{2n} ==1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots\text{for all }x
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+\tan x&=\sum_{n=1}^\infty\frac{B_{2n}(-4)^n\left.(1-4^n)\right.}{(2n)!}x^{2n-1} \\
+      &=x+\frac{x^3}{3}+\frac{2x^5}{15}+\cdots && \text{for} |x|<\frac{\pi}{2}
+\end{aligned}
+\end{equation}

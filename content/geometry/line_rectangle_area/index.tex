@@ -1,0 +1,249 @@
+\section{直线/平面划分区域与网格单元的相交面积或体积计算}
+\label{sec:line_rectangle_area}
+
+直线和半平面都是线性几何对象，可以直接使用多边形裁剪得到相交区域，再由多边形面积公式计算面积。三维情况下也可以使用凸多面体裁剪来计算相交体积。
+
+\subsection{二维情况：直线划分区域与长方形的相交面积}
+
+设二维隐式直线函数为
+
+\begin{equation}
+\phi(x,y)=a x+b y+c
+\end{equation}
+
+它将平面划分为正区域和负区域：
+
+\begin{equation}
+\Omega^+=\{(x,y)\mid \phi(x,y)\ge 0\}
+\end{equation}
+
+\begin{equation}
+\Omega^-=\{(x,y)\mid \phi(x,y)\le 0\}
+\end{equation}
+
+长方形单元定义为
+
+\begin{equation}
+R=[x_1,x_2]\times[y_1,y_2]
+\end{equation}
+
+其中 $x_1<x_2$，$y_1<y_2$。
+直线划分长方形单元的几何关系如 \ref{fig-line-rectangle-area} 所示。
+
+\pyfigure{figures/line_rectangle_area.py}
+    {直线划分区域与长方形单元的相交区域}
+    {fig-line-rectangle-area}
+
+正区域与长方形的相交面积记为
+
+\begin{equation}
+A^+=|R\cap\Omega^+|
+\end{equation}
+
+负区域与长方形的相交面积记为
+
+\begin{equation}
+A^-=|R\cap\Omega^-|
+\end{equation}
+
+由于边界 $\phi=0$ 是一条直线，没有面积，因此把边界点分给正侧或负侧都不会改变最终面积。
+
+\subsubsection{半平面裁剪}
+
+长方形可以看成一个按逆时针或顺时针排列的四边形：
+
+\begin{equation}
+P_1=(x_1,y_1),\quad
+P_2=(x_2,y_1),\quad
+P_3=(x_2,y_2),\quad
+P_4=(x_1,y_2)
+\end{equation}
+
+对每个顶点计算符号值
+
+\begin{equation}
+\phi_i=\phi(P_i)
+\end{equation}
+
+为了得到正侧多边形，需要用半平面 $\phi\ge 0$ 裁剪原来的长方形。
+沿着多边形的每条边 $P_iP_j$ 依次处理：
+
+\begin{enumerate}
+\item 如果 $\phi_i\ge 0$ 且 $\phi_j\ge 0$，则整条边在正侧，保留终点 $P_j$。
+\item 如果 $\phi_i\ge 0$ 且 $\phi_j<0$，则边从正侧离开，保留交点。
+\item 如果 $\phi_i<0$ 且 $\phi_j\ge 0$，则边从负侧进入，先保留交点，再保留终点 $P_j$。
+\item 如果 $\phi_i<0$ 且 $\phi_j<0$，则整条边在负侧，不保留点。
+\end{enumerate}
+
+当一条边两端异号时，它与直线 $\phi=0$ 的交点可以用线性插值得到：
+
+\begin{equation}
+P=P_i+t(P_j-P_i)
+\end{equation}
+
+其中
+
+\begin{equation}
+t=\frac{\phi_i}{\phi_i-\phi_j}
+\end{equation}
+
+这是因为 $\phi$ 沿直线边是一次函数，
+所以交点参数可以直接由两个端点的符号值线性确定。
+
+\subsubsection{多边形面积}
+
+裁剪后得到的正侧多边形记为
+
+\begin{equation}
+Q_1,Q_2,\ldots,Q_m
+\end{equation}
+
+其中 $m$ 可能为 $0$、$3$、$4$ 或更多。
+如果 $m<3$，则正侧没有正面积。
+否则可用鞋带公式计算面积：
+
+\begin{equation}
+A^+=
+\frac{1}{2}
+\left|
+\sum_{k=1}^{m}
+\left(
+X_kY_{k+1}-X_{k+1}Y_k
+\right)
+\right|
+\end{equation}
+
+其中 $Q_k=(X_k,Y_k)$，并令 $Q_{m+1}=Q_1$。
+
+长方形总面积为
+
+\begin{equation}
+A_{\text{rect}}=(x_2-x_1)(y_2-y_1)
+\end{equation}
+
+因此负侧面积可以由面积守恒得到：
+
+\begin{equation}
+A^- = A_{\text{rect}} - A^+
+\end{equation}
+
+\subsection{二维计算流程}
+
+实际计算时，可以按如下步骤处理：
+
+\begin{enumerate}
+\item 检查输入是否满足 $x_1<x_2$、$y_1<y_2$，并且 $a$、$b$ 不同时为零。
+\item 构造长方形顶点 $P_1,P_2,P_3,P_4$。
+\item 计算每个顶点的符号值 $\phi_i=a x_i+b y_i+c$。
+\item 用半平面 $\phi\ge 0$ 裁剪长方形，得到正侧多边形。
+\item 用鞋带公式计算正侧面积 $A^+$。
+\item 用 $A^- = A_{\text{rect}}-A^+$ 得到负侧面积。
+\end{enumerate}
+
+这个流程自然覆盖以下退化情况：
+
+\begin{enumerate}
+\item 如果所有顶点都满足 $\phi_i\ge 0$，则长方形完全在正侧，$A^+=A_{\text{rect}}$，$A^-=0$。
+\item 如果所有顶点都满足 $\phi_i\le 0$，则长方形完全在负侧，$A^+=0$，$A^-=A_{\text{rect}}$。
+\item 如果直线只与长方形边界接触，接触点或接触线段没有面积，面积公式仍然成立。
+\item 如果直线经过顶点或沿着一条边，令 $\phi=0$ 的点保留在正侧不会影响面积结果。
+\end{enumerate}
+
+\subsection{三维情况：平面划分区域与长方体的相交体积}
+
+三维情况下，隐式平面函数为
+
+\begin{equation}
+\phi(x,y,z)=a x+b y+c z+d
+\end{equation}
+
+它将空间划分为正半空间和负半空间：
+
+\begin{equation}
+\Omega^+=\{(x,y,z)\mid \phi(x,y,z)\ge 0\}
+\end{equation}
+
+\begin{equation}
+\Omega^-=\{(x,y,z)\mid \phi(x,y,z)\le 0\}
+\end{equation}
+
+长方体单元定义为
+
+\begin{equation}
+B=[x_1,x_2]\times[y_1,y_2]\times[z_1,z_2]
+\end{equation}
+
+正半空间与长方体的相交体积记为
+
+\begin{equation}
+V^+=|B\cap\Omega^+|
+\end{equation}
+
+负半空间与长方体的相交体积记为
+
+\begin{equation}
+V^-=|B\cap\Omega^-|
+\end{equation}
+
+平面边界 $\phi=0$ 没有体积，因此边界点归属于哪一侧不影响最终体积。
+
+三维问题可以看作二维半平面裁剪的推广。
+长方体是一个凸多面体，用半空间 $\phi\ge 0$ 裁剪后仍然是凸多面体。
+可以按如下思路计算 $V^+$：
+
+\begin{enumerate}
+\item 构造长方体的八个顶点和六个面。
+\item 对每个顶点计算符号值 $\phi_i$。
+\item 保留满足 $\phi_i\ge 0$ 的顶点。
+\item 对长方体的每条边，如果边两端符号异号，则用线性插值求出平面交点。
+\item 用保留顶点和交点重建被裁剪后的凸多面体。
+\item 将凸多面体剖分为若干四面体，累加四面体体积，得到 $V^+$。
+\end{enumerate}
+
+边两端 $P_i$、$P_j$ 异号时，交点仍然由
+
+\begin{equation}
+P=P_i+t(P_j-P_i),\quad
+t=\frac{\phi_i}{\phi_i-\phi_j}
+\end{equation}
+
+给出。
+长方体总体积为
+
+\begin{equation}
+V_{\text{box}}=(x_2-x_1)(y_2-y_1)(z_2-z_1)
+\end{equation}
+
+于是负侧体积可由体积守恒得到：
+
+\begin{equation}
+V^- = V_{\text{box}} - V^+
+\end{equation}
+
+\subsection{三维计算流程}
+
+实际计算平面与长方体的相交体积时，可以按如下步骤处理：
+
+\begin{enumerate}
+\item 检查长方体端点顺序有效，并且 $a$、$b$、$c$ 不同时为零。
+\item 计算八个顶点处的符号值。
+\item 如果八个顶点都在正侧，则 $V^+=V_{\text{box}}$。
+\item 如果八个顶点都在负侧，则 $V^+=0$。
+\item 其余情况，用半空间 $\phi\ge 0$ 裁剪长方体，得到正侧凸多面体。
+\item 计算该凸多面体体积，得到 $V^+$。
+\item 用 $V^- = V_{\text{box}}-V^+$ 得到负侧体积。
+\end{enumerate}
+
+这种方法同样覆盖平面穿过顶点、穿过边、与某个面重合或完全不穿过长方体等情况。
+只要把 $\phi=0$ 作为边界处理，体积结果不会因为边界点归属而改变。
+
+\subsection{小结}
+
+直线把二维平面划分为正区域和负区域时，
+长方形单元在正侧的面积可以通过半平面裁剪得到正侧多边形，再用鞋带公式计算；
+负侧面积由长方形总面积减去正侧面积得到。
+
+平面把三维空间划分为正半空间和负半空间时，
+长方体单元在正侧的体积可以通过半空间裁剪得到凸多面体，再计算该多面体体积；
+负侧体积由长方体总体积减去正侧体积得到。
+由于直线边界没有面积、平面边界没有体积，边界点归属不会影响面积或体积结果。

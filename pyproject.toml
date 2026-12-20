@@ -1,0 +1,17 @@
+[project]
+name = "cfd-note"
+version = "0.2.0"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4>=4.12",
+  "matplotlib>=3.8",
+  "numpy",
+  "scipy",
+  "shapely>=2",
+]
+
+[project.optional-dependencies]
+interactive = ["plotly"]
+
+[tool.setuptools]
+packages = ["builder", "plotting"]
