@@ -22,7 +22,7 @@
 \label{delta_op}
 \end{equation}
 
-式~\eqref{poisson} 也可写为：
+\eqfullref{poisson} 也可写为：
 
 \begin{equation}
 \nabla^2 \phi = \frac{\partial^2 \phi}{\partial x^2} + \frac{\partial^2 \phi}{\partial y^2} + \frac{\partial^2 \phi}{\partial z^2} = f
@@ -43,7 +43,7 @@ $P_k(x)$ 视为 $f(x)$ 在 $x=a$ 附近的 $k$ 阶近似。
 
 \subsubsection{一维离散 (One-Dimensional Discretization)}
 
-为更清楚地说明问题，先考虑一维情况。将一维空间离散为点 $(x_0, x_1, ..., x_i, ..., x_n) \in \Omega^1$。构造多项式 $\Phi(x)$，在 $x = x_{i}$ 附近近似式~\eqref{poisson} 中的函数 $\phi$。
+为更清楚地说明问题，先考虑一维情况。将一维空间离散为点 $(x_0, x_1, ..., x_i, ..., x_n) \in \Omega^1$。构造多项式 $\Phi(x)$，在 $x = x_{i}$ 附近近似\eqfullref{poisson} 中的函数 $\phi$。
 
 \begin{equation}
 \begin{aligned}
@@ -55,7 +55,7 @@ $P_k(x)$ 视为 $f(x)$ 在 $x=a$ 附近的 $k$ 阶近似。
 \label{phi_taylor}
 \end{equation}
 
-可由式~\eqref{phi_taylor} 近似 $\phi(x_{i+1})$，其中 $k$ 为有限值。
+可由\eqfullref{phi_taylor} 近似 $\phi(x_{i+1})$，其中 $k$ 为有限值。
 
 \begin{equation}
 \begin{aligned}
@@ -132,7 +132,7 @@ $P_k(x)$ 视为 $f(x)$ 在 $x=a$ 附近的 $k$ 阶近似。
 \label{xpk3}
 \end{equation}
 
-同样可由式~\eqref{phi_taylor} 近似 $\phi_(x_{i-1})$，其中 $x_{i-1}-x_i = -h$。
+同样可由\eqfullref{phi_taylor} 近似 $\phi_(x_{i-1})$，其中 $x_{i-1}-x_i = -h$。
 
 \begin{equation}
 \begin{aligned}
@@ -178,7 +178,7 @@ $P_k(x)$ 视为 $f(x)$ 在 $x=a$ 附近的 $k$ 阶近似。
 函数 $\phi(x)$ 在 $x_i$ 处的导数 $\phi^{\prime}(x_i)$ 可通过三种方式得到。
 
 \begin{itemize}
-\item 向前差分 (forward difference)，由式~\eqref{xpk1} 整理
+\item 向前差分 (forward difference)，由\eqfullref{xpk1} 整理
 \end{itemize}
 
 \begin{equation}
@@ -187,7 +187,7 @@ $P_k(x)$ 视为 $f(x)$ 在 $x=a$ 附近的 $k$ 阶近似。
 \end{equation}
 
 \begin{itemize}
-\item 向后差分 (backward difference)，由式~\eqref{xmk1} 整理
+\item 向后差分 (backward difference)，由\eqfullref{xmk1} 整理
 \end{itemize}
 
 \begin{equation}
@@ -196,7 +196,7 @@ $P_k(x)$ 视为 $f(x)$ 在 $x=a$ 附近的 $k$ 阶近似。
 \end{equation}
 
 \begin{itemize}
-\item 中心差分 (central difference)，由式~\eqref{xpk1} 减去式~\eqref{xmk1}
+\item 中心差分 (central difference)，由\eqfullref{xpk1} 减去\eqfullref{xmk1}
 \end{itemize}
 
 \begin{equation}
@@ -218,7 +218,7 @@ $P_k(x)$ 视为 $f(x)$ 在 $x=a$ 附近的 $k$ 阶近似。
 
 \subsubsection{二阶导数 (Second-Order Derivative)}
 
-函数 $\phi(x)$ 在 $x_i$ 处的二阶导数 $\phi^{\prime \prime}(x_i)$ 可由式~\eqref{xpk2} 和式~\eqref{xmk2} 得到。
+函数 $\phi(x)$ 在 $x_i$ 处的二阶导数 $\phi^{\prime \prime}(x_i)$ 可由\eqfullref{xpk2} 和\eqfullref{xmk2} 得到。
 
 \begin{equation}
 \begin{aligned}
@@ -350,7 +350,7 @@ $\phi_i = \phi(x_i)$、$\phi_{i,j} = \phi(x_i, y_i)$、$\phi_{i,j,k} = \phi(x_i,
 \label{delta2z}
 \end{equation}
 
-根据式~\eqref{p2} 保留高阶项，将式~\eqref{delta2x} 至式~\eqref{delta2z} 改写为：
+根据\eqfullref{p2} 保留高阶项，将\eqfullref{delta2x} 至\eqfullref{delta2z} 改写为：
 
 \begin{equation}
 \frac{\partial^2 \phi}{\partial x^2} \mid _{ijk}
@@ -376,7 +376,7 @@ $\phi_i = \phi(x_i)$、$\phi_{i,j} = \phi(x_i, y_i)$、$\phi_{i,j,k} = \phi(x_i,
 \label{deltahz}
 \end{equation}
 
-将式~\eqref{poisson} 改写为：
+将\eqfullref{poisson} 改写为：
 
 \begin{equation}
 \frac{\partial^2 \phi}{\partial x^2} +
@@ -385,7 +385,7 @@ $\phi_i = \phi(x_i)$、$\phi_{i,j} = \phi(x_i, y_i)$、$\phi_{i,j,k} = \phi(x_i,
 \label{poisson2}
 \end{equation}
 
-将式~\eqref{deltahx} 至式~\eqref{deltahz} 代入式~\eqref{poisson2}，得到式~\eqref{poisson2} 包含高阶项的另一种表达形式。
+将\eqfullref{deltahx} 至\eqfullref{deltahz} 代入\eqfullref{poisson2}，得到\eqfullref{poisson2} 包含高阶项的另一种表达形式。
 
 \begin{equation}
 \begin{aligned}
@@ -401,7 +401,7 @@ $\phi_i = \phi(x_i)$、$\phi_{i,j} = \phi(x_i, y_i)$、$\phi_{i,j,k} = \phi(x_i,
 \label{poissonh}
 \end{equation}
 
-将 $\tau_{ijk}$ 定义为式~\eqref{poissonh} 中的截断误差 (truncation error)：
+将 $\tau_{ijk}$ 定义为\eqfullref{poissonh} 中的截断误差 (truncation error)：
 
 \begin{equation}
 \begin{aligned}
@@ -415,7 +415,7 @@ $\phi_i = \phi(x_i)$、$\phi_{i,j} = \phi(x_i, y_i)$、$\phi_{i,j,k} = \phi(x_i,
 \label{truncatione}
 \end{equation}
 
-对式~\eqref{poisson2} 求相应导数，得到：
+对\eqfullref{poisson2} 求相应导数，得到：
 
 \begin{equation}
 \frac{\partial^4 \phi}{\partial x^4} +
@@ -441,7 +441,7 @@ $\phi_i = \phi(x_i)$、$\phi_{i,j} = \phi(x_i, y_i)$、$\phi_{i,j,k} = \phi(x_i,
 \label{poisson4z}
 \end{equation}
 
-将式~\eqref{poisson4x} 至式~\eqref{poisson4z} 代入式~\eqref{truncatione}：
+将\eqfullref{poisson4x} 至\eqfullref{poisson4z} 代入\eqfullref{truncatione}：
 
 \begin{equation}
 \begin{aligned}
