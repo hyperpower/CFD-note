@@ -1,22 +1,42 @@
-\documentclass[UTF8,oneside,openany,fontset=fandol,scheme=plain,11pt]{ctexbook}
-\usepackage[a4paper,margin=25mm]{geometry}
-\usepackage{amsmath,amssymb,graphicx,booktabs,float,placeins,xcolor,hyperref}
+\documentclass[a4paper,oneside,openany,fontset=fandol,12pt]{zhbook}
+% Paths are relative to build/pdf/source, where latexmk runs.
+\setCJKmainfont{NotoSerifSC-Regular.ttf}[Path=../../../fonts/,BoldFont=NotoSerifSC-Bold.ttf]
+\setCJKsansfont{NotoSansSC-Regular.ttf}[Path=../../../fonts/,BoldFont=NotoSansSC-Bold.ttf]
+\setCJKfamilyfont{zhsong}{NotoSerifSC-Regular.ttf}[Path=../../../fonts/,BoldFont=NotoSerifSC-Bold.ttf]
+\setCJKfamilyfont{zhhei}{NotoSansSC-Regular.ttf}[Path=../../../fonts/,BoldFont=NotoSansSC-Bold.ttf]
+% Apply the same bold font to both Latin characters (including numbers) and CJK.
+\newfontfamily\headingSans[Path=../../../fonts/,BoldFont=NotoSansSC-Bold.ttf]{NotoSansSC-Bold.ttf}
+\newfontfamily\headingSansSemi[Path=../../../fonts/,BoldFont=NotoSansSC-SemiBold.ttf]{NotoSansSC-SemiBold.ttf}
+\newCJKfontfamily\headingCJKSansSemi[Path=../../../fonts/,BoldFont=NotoSansSC-SemiBold.ttf]{NotoSansSC-SemiBold.ttf}
+\newfontfamily\headingSerifSemi[Path=../../../fonts/,BoldFont=NotoSerifSC-SemiBold.ttf]{NotoSerifSC-SemiBold.ttf}
+\newCJKfontfamily\headingCJKSerifSemi[Path=../../../fonts/,BoldFont=NotoSerifSC-SemiBold.ttf]{NotoSerifSC-SemiBold.ttf}
+\ctexset{
+  chapter/format = \linespread{1.0}\headingSans\heiti\bfseries\chapfont\centering,
+  section/format = \linespread{1.0}\headingSansSemi\headingCJKSansSemi\bfseries\zihao{-3}\raggedright,
+  subsection/format = \linespread{1.0}\headingSansSemi\headingCJKSansSemi\bfseries\zihao{4}\raggedright,
+  subsubsection/format = \linespread{1.0}\headingSerifSemi\headingCJKSerifSemi\bfseries\zihao{-4}\raggedright,
+  paragraph/format = \headingSerifSemi\headingCJKSerifSemi\bfseries\normalsize,
+  subparagraph/format = \headingSerifSemi\headingCJKSerifSemi\bfseries\normalsize
+}
+\geometry{margin=25mm}
+\usepackage{placeins}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{makeidx}
+\makeindex
 \definecolor{ink}{HTML}{14476B}
 \hypersetup{colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink}
-\ctexset{chapter={format=\raggedright\Huge\bfseries\color{ink}},
-section={format=\raggedright\Large\bfseries\color{ink}}}
 \setcounter{tocdepth}{1}
-\setlength{\parskip}{4pt}
-\setlength{\parindent}{0pt}
 \raggedbottom
 \newenvironment{notetable}[2]{\begin{center}\if\relax\detokenize{#2}\relax\else\refstepcounter{table}Table~\thetable. #2\fi\par\medskip
 \renewcommand{\arraystretch}{1.65}\begin{tabular}{*{#1}{l}}\toprule}
 {\tabularnewline\bottomrule\end{tabular}\end{center}}
-\title{\textcolor{ink}{\Huge\bfseries @TITLE@}}
+\title{@TITLE@}
 \author{Chengsi Zhou}
 \date{}
 \begin{document}
 \hypersetup{pageanchor=false}\maketitle\hypersetup{pageanchor=true}\frontmatter
 \tableofcontents\mainmatter
 @BODY@
+\printindex
 \end{document}
