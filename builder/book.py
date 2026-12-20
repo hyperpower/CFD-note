@@ -1,6 +1,7 @@
 from pathlib import Path
 import re
 import runpy
+import shutil
 import tomllib
 
 import matplotlib
@@ -36,6 +37,9 @@ def prepare(target):
     templates = ROOT / "templates" / target
     base = ROOT / "build" / target
     source = base / "source"
+    if target == "pdf":
+        source.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(templates / "zhbook.cls", source / "zhbook.cls")
     assets = source if target == "pdf" else base / "site"
     extension = "pdf" if target == "pdf" else "svg"
     figure = (templates / "figure.tex").read_text(encoding="utf8")
