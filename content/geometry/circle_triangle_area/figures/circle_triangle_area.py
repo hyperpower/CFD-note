@@ -1,3 +1,9 @@
+# Allow direct execution from any working directory.
+if __name__ == "__main__":
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
+
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
@@ -162,7 +168,7 @@ def add_orientation_arrows(ax, origin, triangle_points, colors):
 
 
 def draw(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -219,7 +225,7 @@ def draw(ctx):
 
 
 def plot_decomposition(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -280,7 +286,7 @@ def plot_decomposition(ctx):
 
 
 def plot_component(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -375,7 +381,7 @@ def plot_component(ctx):
 
 
 def plot_component_inside(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -461,7 +467,7 @@ def plot_component_inside(ctx):
 
 
 def plot_component_outside_no_cross(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -561,7 +567,7 @@ def plot_component_outside_no_cross(ctx):
 
 
 def plot_component_outside_cross(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -668,7 +674,7 @@ def plot_component_outside_cross(ctx):
 
 
 def plot_component_one_inside(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -771,7 +777,7 @@ def plot_component_one_inside(ctx):
 
 
 def plot_case1(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -865,7 +871,7 @@ def plot_case1(ctx):
 
 
 def plot_case2(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -957,7 +963,7 @@ def plot_case2(ctx):
 
 
 def plot_case3(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -1065,7 +1071,7 @@ def plot_case3(ctx):
 
 
 def plot_case4(ctx):
-    plt.rc("mathtext", fontset="cm")
+
     plt.rc("font", family="serif")
 
     cycle = plt.rcParams["axes.prop_cycle"]
@@ -1167,3 +1173,7 @@ def plot_case4(ctx):
 
     plt.tight_layout(rect=[0.0, 0.0, 0.72, 1.0])
     ctx.save(plt.gcf())
+
+if __name__ == "__main__":
+    from plotting.preview import main as _preview_main
+    _preview_main(__file__)

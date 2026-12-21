@@ -1,3 +1,9 @@
+# Allow direct execution from any working directory.
+if __name__ == "__main__":
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
+
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
@@ -9,7 +15,7 @@ from plotting.plot_helper import plot_coordinate_2d
 
 def draw(ctx):
     # print(os.path.abspath(p))
-    plt.rc('mathtext', fontset='cm')  # Computer Modern 字体，类似 LaTeX 风格
+
     plt.rc('font', family='serif')
 
     cycle = plt.rcParams['axes.prop_cycle']
@@ -69,3 +75,7 @@ def draw(ctx):
 
     plt.tight_layout()
     ctx.save(plt.gcf())
+
+if __name__ == "__main__":
+    from plotting.preview import main as _preview_main
+    _preview_main(__file__)

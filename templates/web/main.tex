@@ -1,5 +1,6 @@
 \documentclass{book}
 \usepackage{amsmath,amssymb,hyperref}
+\providecommand{\FloatBarrier}{}
 \newenvironment{notetable}[2]{\par\if\relax\detokenize{#2}\relax\else\refstepcounter{table}Table~\thetable. #2\fi\par\begin{tabular}{*{#1}{l}}}{\end{tabular}\par}
 \DeclareRobustCommand{\webtext}[1]{\HCode{#1}}
 \newcommand{\eqfullref}[1]{\hyperref[#1]{\HCode{公式}(\getrefnumber{#1})}}

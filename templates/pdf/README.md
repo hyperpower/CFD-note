@@ -10,11 +10,32 @@ Noto Serif SC 的 Regular、Bold，英文斜体使用对应字体的倾斜效果
 于 `build/pdf/source/`，数学字体沿用现有设置。绘图字体单独配置。
 
 章标题（第一级）及其数字和英文使用 Noto Sans SC Bold；节和小节（二、三级）
-使用 Noto Sans SC SemiBold，从子小节（第四级）起使用 Noto Serif SC SemiBold。
-正文层级编号规则不变。
+使用 Noto Sans SC Regular，从子小节（第四级）起使用 Noto Serif SC SemiBold。
+二级及以下标题与正文公式交叉引用的颜色均为 #11457F，正文层级编号规则不变。
 
 图片图注的中文、英文和编号使用 Noto Sans SC Regular；图注中的数学公式仍由数学字体排版。
 页眉文字使用项目字体 Fangzheng-FangSong.TTF，页眉线与正文区域等宽；页码位于页脚居中，两侧有短横线，数字使用 Noto Serif SC Regular。章首页使用无页眉线的页式，但保留页脚页码。
+
+页面尺寸、四边页距、正文字号和图片默认尺寸统一在 `config/pdf_layout.toml` 配置。
+构建时会计算正文区域，传递纸张与页距给 LaTeX，并将图片宽度、高度约束传给绘图接口。
+使用 `fig, ax = ctx.subplots(kind="square", aspect=1.0)` 的 PDF 图片以正文宽度比例和
+最大高度约束计算画布大小；`aspect` 是画布宽除以高。保存时保留画布尺寸，LaTeX 按该
+物理宽度插入，避免再缩放字号。坐标轴标题与刻度字号在 `[figure.text]` 配置。
+文章的 `layout.toml` 中 `max_height` 和 `fixed` 仍然有效。尚未采用该接口的旧图保留原有
+画布和紧边裁剪方式，由 LaTeX 按配置的默认宽度及文章高度上限缩放。网页图片沿用网页样式。
+
+正文绘图脚本也可直接运行，例如：
+
+```powershell
+python content/vof/verification/figures/corner_flow.py
+python content/vof/interface_advection/figures/interface_advection.py --list
+python content/vof/interface_advection/figures/interface_advection.py --function plot_volume_regions
+python content/geometry/circle_triangle_area/figures/circle_triangle_area.py --all
+```
+
+预览沿用 PDF 绘图样式和文章尺寸配置，输出到 `build/preview/` 并由 Sumatra PDF 打开。
+不指定函数时，优先预览 `draw`，若不存在则预览第一个绘图函数；加 `--no-open` 可只生成文件。
+`examples/eno/fig/` 下的历史示例仍使用自身的独立 `main`，运行后保存并显示 Matplotlib 窗口。
 
 运行 `python make.py pdf`：构建器处理文章和图片，将模板与类文件放入
 `build/pdf/source/`，再由 `latexmk` 调用 XeLaTeX 等 TeX Live 自带工具，最后

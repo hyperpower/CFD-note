@@ -56,3 +56,7 @@ def draw(ctx: PlotContext):
 - plotting/ 提供 PlotContext 和通用绘图函数。config/plotting/ 分别控制 PDF 和 SVG 的 Matplotlib 默认样式。
 - templates/pdf/ 管理书籍排版。templates/web/ 管理 TeX4ht 输入和网页样式。网站按章分页，标准 equation 环境按章连续编号。
 - examples/ 保存原始 ENO Beamer 演示稿与 RST 语法示例，不参与构建。原始 Sphinx 版本可由 Git 标签 v0.1-pre-refactor 查阅。
+
+## 数学字体与绘图依赖
+
+PDF 正文通过 XeLaTeX 的 `unicode-math` 使用 Latin Modern Math。项目绘图应通过 `PlotContext.save()` 导出：它使用 Matplotlib 的 PGF 后端和 XeLaTeX 渲染数学公式，确保与正文使用同一字体；导出 SVG 时再通过 `pdftocairo` 将矢量 PDF 转为 SVG。需要 TeX Live 中的 `lm-math`、`unicode-math`、`xeCJK`，以及 `xelatex` 和 `pdftocairo` 命令。Matplotlib 的 `mathtext.fontset: cm` 仅用于绘图过程中的预览和布局测量，最终导出字体由 XeLaTeX 决定。字体切换可能改变公式和标签尺寸，调整图形后应重新检查布局。
