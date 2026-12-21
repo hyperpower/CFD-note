@@ -6,8 +6,22 @@ import unittest
 from pathlib import Path
 
 from builder.preprocessor import Figure, render
+from plotting.layout import PdfLayout
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class PdfLayoutTests(unittest.TestCase):
+    def test_figure_respects_width_and_height_limits(self):
+        layout = PdfLayout.load(ROOT / "config" / "pdf_layout.toml")
+        self.assertAlmostEqual(layout.body_width_mm, 160)
+        self.assertAlmostEqual(layout.body_height_mm, 247)
+        self.assertEqual(layout.figure_size_mm(), (104, 104))
+        width, height = layout.figure_size_mm(aspect=1, max_height_fraction=0.30)
+        self.assertAlmostEqual(width, 74.1)
+        self.assertAlmostEqual(height, 74.1)
+        with self.assertRaises(ValueError):
+            layout.figure_size_mm(aspect=0)
 
 
 class PreprocessorTests(unittest.TestCase):

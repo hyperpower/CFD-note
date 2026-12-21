@@ -1,12 +1,42 @@
 """Public drawing interface for article scripts."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
+from .layout import PdfLayout
 
 
-@dataclass(frozen=True)
+@dataclass
 class PlotContext:
     target: str
     output: Path
+    pdf_layout: PdfLayout | None = None
+    max_height_fraction: float | None = None
+    managed_width_mm: float | None = field(default=None, init=False)
+
+    def subplots(self, *, kind="square", aspect=1.0, **kwargs):
+        """Create a figure at its PDF output size; aspect is width / height."""
+        import matplotlib.pyplot as plt
+        if kind != "square":
+            raise ValueError(f"Unknown managed figure kind: {kind}")
+        if self.target == "pdf":
+            if self.pdf_layout is None:
+                raise ValueError("PDF layout is required for managed figures")
+            width, height = self.pdf_layout.figure_size_mm(
+                aspect=aspect, max_height_fraction=self.max_height_fraction)
+            self.managed_width_mm = width
+            kwargs["figsize"] = (width / 25.4, height / 25.4)
+            text = self.pdf_layout.figure["text"]
+            plt.rcParams.update({"axes.labelsize": text["axis_label_pt"],
+                                 "xtick.labelsize": text["tick_label_pt"],
+                                 "ytick.labelsize": text["tick_label_pt"]})
+        else:
+            kwargs.setdefault("figsize", (5.6, 5.0))
+        return plt.subplots(**kwargs)
+
+    def text_size(self, role, default):
+        """Return a configured PDF text size, retaining web-specific defaults."""
+        if self.target == "pdf" and self.pdf_layout is not None:
+            return self.pdf_layout.figure["text"][role + "_pt"]
+        return default
 
     @property
     def format(self):
@@ -39,4 +69,27 @@ class PlotContext:
             else:
                 raise RuntimeError("未找到中文字体，请安装中文系统字体。")
         self.output.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(self.output, format=self.format, **kwargs)
+        if self.target == "pdf" and self.managed_width_mm is not None:
+            # Override the global tight crop: the declared canvas is the output size.
+            kwargs.setdefault("bbox_inches", fig.bbox_inches)
+        # PGF delegates math layout to XeLaTeX, using the same OpenType
+        # math font as the document.
+        import tempfile
+        import matplotlib as mpl
+
+        font_path = (Path(__file__).resolve().parents[1] / "fonts").as_posix() + "/"
+        preamble = (
+            r"\usepackage{xeCJK}\usepackage{unicode-math}"
+            + r"\setmainfont{NotoSerifSC-Regular.ttf}[Path=" + font_path + "]"
+            + r"\setCJKmainfont{NotoSerifSC-Regular.ttf}[Path=" + font_path + "]"
+            + r"\setmathfont{latinmodern-math.otf}"
+        )
+        with mpl.rc_context({"pgf.texsystem": "xelatex", "pgf.rcfonts": False,
+                             "pgf.preamble": preamble}):
+            if self.format == "svg":
+                with tempfile.TemporaryDirectory() as directory:
+                    pdf = Path(directory) / "figure.pdf"
+                    fig.savefig(pdf, format="pdf", backend="pgf", **kwargs)
+                    subprocess.run(["pdftocairo", "-svg", str(pdf), str(self.output)], check=True)
+            else:
+                fig.savefig(self.output, format=self.format, backend="pgf", **kwargs)

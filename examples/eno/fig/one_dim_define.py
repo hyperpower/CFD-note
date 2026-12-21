@@ -4,7 +4,7 @@ import numpy as np
 
 from matplotlib import rcParams
 # rcParams['mathtext.default'] = 'regular'
-rcParams['mathtext.fontset'] = 'cm'
+
 rcParams['font.size']        = 12.0 
 
 def tick_face(plt, ax, xi):
@@ -111,11 +111,12 @@ def main():
     ax.set_title('')
     ax.set_ylim([-1.5, 3.5])
     plt.axis('off')
-    plt.tight_layout(0.1)
+    plt.tight_layout(pad=0.1)
 
     plt.savefig("one_dim_define.pdf")
 
 
 if __name__ == '__main__':
     main()
+    plt.show()
 

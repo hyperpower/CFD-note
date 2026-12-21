@@ -1,4 +1,6 @@
-\documentclass[a4paper,oneside,openany,fontset=fandol,12pt]{zhbook}
+\documentclass[oneside,openany,fontset=fandol,@PAGE_BODY_FONT_PT@pt]{zhbook}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
 % Paths are relative to build/pdf/source, where latexmk runs.
 \setmainfont{NotoSerifSC-Regular.ttf}[
   Path=../../../fonts/,
@@ -12,10 +14,11 @@
 \setCJKsansfont{NotoSansSC-Regular.ttf}[Path=../../../fonts/,BoldFont=NotoSansSC-Bold.ttf]
 \setCJKfamilyfont{zhsong}{NotoSerifSC-Regular.ttf}[Path=../../../fonts/,BoldFont=NotoSerifSC-Bold.ttf]
 \setCJKfamilyfont{zhhei}{NotoSansSC-Regular.ttf}[Path=../../../fonts/,BoldFont=NotoSansSC-Bold.ttf]
+\definecolor{headingblue}{HTML}{11457F}
 % Apply the same bold font to both Latin characters (including numbers) and CJK.
 \newfontfamily\headingSans[Path=../../../fonts/,BoldFont=NotoSansSC-Bold.ttf]{NotoSansSC-Bold.ttf}
-\newfontfamily\headingSansSemi[Path=../../../fonts/,BoldFont=NotoSansSC-SemiBold.ttf]{NotoSansSC-SemiBold.ttf}
-\newCJKfontfamily\headingCJKSansSemi[Path=../../../fonts/,BoldFont=NotoSansSC-SemiBold.ttf]{NotoSansSC-SemiBold.ttf}
+\newfontfamily\headingSansRegular[Path=../../../fonts/]{NotoSansSC-Regular.ttf}
+\newCJKfontfamily\headingCJKSansRegular[Path=../../../fonts/]{NotoSansSC-Regular.ttf}
 \newfontfamily\headingSerifSemi[Path=../../../fonts/,BoldFont=NotoSerifSC-SemiBold.ttf]{NotoSerifSC-SemiBold.ttf}
 \newCJKfontfamily\headingCJKSerifSemi[Path=../../../fonts/,BoldFont=NotoSerifSC-SemiBold.ttf]{NotoSerifSC-SemiBold.ttf}
 \newfontfamily\figureCaptionLatin[Path=../../../fonts/]{NotoSansSC-Regular.ttf}
@@ -24,13 +27,15 @@
 \captionsetup[figure]{font+=notosansregular}
 \ctexset{
   chapter/format = \linespread{1.0}\headingSans\heiti\bfseries\chapfont\centering,
-  section/format = \linespread{1.0}\headingSansSemi\headingCJKSansSemi\bfseries\zihao{-3}\raggedright,
-  subsection/format = \linespread{1.0}\headingSansSemi\headingCJKSansSemi\bfseries\zihao{4}\raggedright,
-  subsubsection/format = \linespread{1.0}\headingSerifSemi\headingCJKSerifSemi\bfseries\zihao{-4}\raggedright,
-  paragraph/format = \headingSerifSemi\headingCJKSerifSemi\bfseries\normalsize,
-  subparagraph/format = \headingSerifSemi\headingCJKSerifSemi\bfseries\normalsize
+  section/format = \linespread{1.0}\headingSansRegular\headingCJKSansRegular\mdseries\color{headingblue}\zihao{-3}\raggedright,
+  subsection/format = \linespread{1.0}\headingSansRegular\headingCJKSansRegular\mdseries\color{headingblue}\zihao{4}\raggedright,
+  subsubsection/format = \linespread{1.0}\headingSerifSemi\headingCJKSerifSemi\bfseries\color{headingblue}\zihao{-4}\raggedright,
+  paragraph/format = \headingSerifSemi\headingCJKSerifSemi\bfseries\color{headingblue}\normalsize,
+  subparagraph/format = \headingSerifSemi\headingCJKSerifSemi\bfseries\color{headingblue}\normalsize
 }
-\geometry{margin=25mm}
+\geometry{paperwidth=@PAGE_WIDTH_MM@mm,paperheight=@PAGE_HEIGHT_MM@mm,
+  top=@PAGE_MARGIN_TOP_MM@mm,bottom=@PAGE_MARGIN_BOTTOM_MM@mm,
+  left=@PAGE_MARGIN_LEFT_MM@mm,right=@PAGE_MARGIN_RIGHT_MM@mm}
 % Match the header rule to the final text block after geometry is configured.
 \AtBeginDocument{\setlength{\headwidth}{\textwidth}}
 \newfontfamily\headerLatinFont[Path=../../../fonts/]{Fangzheng-FangSong.TTF}
@@ -58,7 +63,9 @@
 \makeindex
 \definecolor{ink}{HTML}{14476B}
 \hypersetup{colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink}
-\newcommand{\eqfullref}[1]{\hyperref[#1]{公式(\ref*{#1})}}
+\newcommand{\eqfullref}[1]{{\hypersetup{linkcolor=headingblue}\hyperref[#1]{公式(\ref*{#1})}}}
+\let\originaleqref\eqref
+\renewcommand{\eqref}[1]{{\hypersetup{linkcolor=headingblue}\originaleqref{#1}}}
 \setcounter{tocdepth}{1}
 \raggedbottom
 \newenvironment{notetable}[2]{\begin{center}\if\relax\detokenize{#2}\relax\else\refstepcounter{table}Table~\thetable. #2\fi\par\medskip

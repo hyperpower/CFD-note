@@ -9,6 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from plotting import PlotContext
+from plotting.layout import PdfLayout
 from .preprocessor import render
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +35,7 @@ def draw(ctx, script, function):
 
 def prepare(target):
     book = tomllib.loads((ROOT / "contents.toml").read_text(encoding="utf8"))
+    pdf_layout = PdfLayout.load(ROOT / "config" / "pdf_layout.toml")
     templates = ROOT / "templates" / target
     base = ROOT / "build" / target
     source = base / "source"
@@ -44,7 +46,7 @@ def prepare(target):
     extension = "pdf" if target == "pdf" else "svg"
     figure = (templates / "figure.tex").read_text(encoding="utf8")
     body = []
-    images = set()
+    images = {}
 
     def emit(spec):
         script = (article / spec.script).resolve()
@@ -55,10 +57,14 @@ def prepare(target):
         if not re.fullmatch(r"[\w./-]+", path):
             raise ValueError(path)
         if path not in images:
-            draw(PlotContext(target, assets / path), script, spec.function)
-            images.add(path)
+            ctx = PlotContext(target, assets / path, pdf_layout, height)
+            draw(ctx, script, spec.function)
+            images[path] = ctx.managed_width_mm
+        width = (f"{images[path]:.6f}mm" if target == "pdf" and images[path] is not None
+                 else f"{pdf_layout.figure['width_fraction']}\\linewidth")
         return (figure.replace("@PATH@", path)
                 .replace("@HEIGHT@", str(height))
+                .replace("@WIDTH@", width)
                 .replace("@PLACEMENT@", "H" if fixed else "htbp")
                 .replace("@CAPTION@", spec.caption)
                 .replace("@LABEL@", spec.label))
@@ -74,7 +80,7 @@ def prepare(target):
             layout = article / "layout.toml"
             settings = tomllib.loads(layout.read_text(encoding="utf8")) if layout.exists() else {}
             fixed = settings.get("pdf", {}).get("fixed", False)
-            height = settings.get("pdf", {}).get("max_height", 0.43)
+            height = settings.get("pdf", {}).get("max_height", pdf_layout.figure["max_height_fraction"])
             if not 0 < height <= 1:
                 raise ValueError(f"Invalid PDF max_height in {layout}")
             text = (article / "index.tex").read_text(encoding="utf8")
@@ -88,6 +94,9 @@ def prepare(target):
                 body.append(r"\FloatBarrier")
     body.append((CONTENT / "references.tex").read_text(encoding="utf8"))
     main = (templates / "main.tex").read_text(encoding="utf8")
+    if target == "pdf":
+        for key, value in pdf_layout.page.items():
+            main = main.replace("@PAGE_" + key.upper() + "@", str(value))
     write(source / ("main.tex" if target == "pdf" else "index.tex"), main.replace("@TITLE@", book["title"]).replace("@BODY@", "\n".join(body)))
     print(f"{target}: {len(images)} figures", flush=True)
     return source

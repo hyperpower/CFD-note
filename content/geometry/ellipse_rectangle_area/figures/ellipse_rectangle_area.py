@@ -1,3 +1,9 @@
+# Allow direct execution from any working directory.
+if __name__ == "__main__":
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
+
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse, Patch, Rectangle
@@ -7,7 +13,7 @@ from plotting.colors import *
 
 
 def draw(ctx):
-    plt.rc('mathtext', fontset='cm')
+
     plt.rc('font', family='serif')
 
     cycle = plt.rcParams['axes.prop_cycle']
@@ -114,3 +120,7 @@ def draw(ctx):
 
     plt.tight_layout()
     ctx.save(plt.gcf())
+
+if __name__ == "__main__":
+    from plotting.preview import main as _preview_main
+    _preview_main(__file__)

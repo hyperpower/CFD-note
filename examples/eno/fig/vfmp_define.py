@@ -6,7 +6,7 @@ from scipy import interpolate
 
 from matplotlib import rcParams
 # rcParams['mathtext.default'] = 'regular'
-rcParams['mathtext.fontset'] = 'cm'
+
 rcParams['font.size']        = 12.0 
 #                    red        blue       green      yellow
 cc = (cycler(color=["#EA4235", "#4385F5", "#34A853", "#FCBC05"]))
@@ -94,11 +94,12 @@ def main():
     ax.set_title('')
     ax.set_ylim([-1.5, 3.5])
     plt.axis('off')
-    plt.tight_layout(0.1)
+    plt.tight_layout(pad=0.1)
 
     plt.savefig("vfmp_define.pdf")
 
 
 if __name__ == '__main__':
     main()
+    plt.show()
 

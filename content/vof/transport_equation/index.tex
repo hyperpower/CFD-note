@@ -1,0 +1,45 @@
+\section{体积分数输运方程 (Volume Fraction Transport Equation)}
+\label{sec:vof_transport_equation}
+
+使用颜色函数 (color function) 来表示，参考相内 $c=1$，另一相内 $c=0$。假设两相不可混溶且无相变，流体质点在运动过程中保持所属相不变，因此
+\begin{equation}
+\frac{\mathrm Dc}{\mathrm Dt}
+=\frac{\partial c}{\partial t}+\mathbf u\cdot\nabla c=0,
+\label{eq:vof_material_transport}
+\end{equation}
+其中 $\mathbf u$ 是速度场，$\mathrm D/\mathrm Dt$ 是沿流体质点运动的物质导数。$c$ 在界面处发生跳变，经典意义下的梯度在界面上没有定义。下面采用积分形式描述跨越界面的输运。
+
+利用乘积关系 $\nabla\cdot(c\mathbf u)=\mathbf u\cdot\nabla c+c\nabla\cdot\mathbf u$，可将输运方程写为
+\begin{equation}
+\frac{\partial c}{\partial t}+\nabla\cdot(c\mathbf u)
+=c\nabla\cdot\mathbf u.
+\label{eq:vof_continuous_flux}
+\end{equation}
+对于固定控制体 $\Omega$，在控制体上积分并应用散度定理，得到
+\begin{equation}
+\frac{\mathrm d}{\mathrm dt}\int_{\Omega}c\,\mathrm dV
++\int_{\partial\Omega}c\,u_n\,\mathrm dS
+=\int_{\Omega}c\,\nabla\cdot\mathbf u\,\mathrm dV,
+\label{eq:vof_integral_transport}
+\end{equation}
+其中 $u_n=\mathbf u\cdot\mathbf n$，$\mathbf n$ 是边界外法向。左侧两项分别表示控制体内参考相体积的变化率和穿过边界的参考相净流出率，右侧表示速度散度引起的体积膨胀或压缩。式中通量以流出控制体为正。
+
+对固定控制体定义其平均体积分数
+\begin{equation}
+C_{\Omega}(t)=\frac{1}{|\Omega|}\int_{\Omega}c(\mathbf x,t)\,\mathrm dV.
+\label{eq:vof_cell_average}
+\end{equation}
+$C_{\Omega}(t)$ 仍是连续时间的精确单元平均值。时间离散后得到 $C_{\Omega}^{n}$、$C_{\Omega}^{n+1}$ 等数值层。
+
+将参考相的净流出通量记为
+\begin{equation}
+F=\int_{\partial\Omega}c\,u_n\,\mathrm dS.
+\end{equation}
+将平均体积分数代入积分输运方程~\eqref{eq:vof_integral_transport}，可写成
+\begin{equation}
+|\Omega|\frac{\mathrm d C_{\Omega}}{\mathrm dt}+F
+=\int_{\Omega}c\,\nabla\cdot\mathbf u\,\mathrm dV.
+\label{eq:vof_volume_fraction_transport}
+\end{equation}
+当流场不可压缩，即 $\nabla\cdot\mathbf u=0$ 时，右端为零。计算中先依据单元平均体积分数重构界面，再求各面的参考相通量，并对该方程进行时间推进。
+

@@ -1,10 +1,16 @@
+# Allow direct execution from any working directory.
+if __name__ == "__main__":
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[4]))
+
 import matplotlib.pyplot as plt
 
 import numpy as np
 
 from matplotlib import rcParams
 # rcParams['mathtext.default'] = 'regular'
-rcParams['mathtext.fontset'] = 'cm'
+
 rcParams['font.size']        = 12.0
 
 def tick_face(plt, ax, xi):
@@ -114,3 +120,7 @@ def draw(ctx):
     plt.tight_layout(pad=0.1)
 
     ctx.save(plt.gcf())
+
+if __name__ == "__main__":
+    from plotting.preview import main as _preview_main
+    _preview_main(__file__)

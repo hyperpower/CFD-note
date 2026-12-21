@@ -1,0 +1,82 @@
+\section{算例验证 (Verification Cases)}
+\label{sec:vof_verification}
+
+\subsection{角点流动算例 (Corner Flow)}
+
+角点流动算例用于检验界面在拉伸和压缩流场中输运时的体积守恒性和界面形状精度。下面整理 Weymouth 和 Yue 的二维算例 \cite{Weymouth2010}；为避免混淆，将论文明确给出的设置与复现时自行选择的参数分别列出。
+
+\subsubsection{速度场和初始界面}
+
+给定稳定的二维速度场
+\begin{equation}
+u=x,\qquad v=-y.
+\label{eq:corner_flow_velocity}
+\end{equation}
+这里的坐标和时间按论文形式理解为无量纲量。该流场满足不可压缩条件
+\begin{equation}
+\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=1-1=0.
+\end{equation}
+流体沿 $x$ 方向拉伸、沿 $y$ 方向压缩，因此虽然整个流场无散度，单方向速度梯度并不为零，适合检验方向分裂方法对压缩膨胀项的处理。
+
+初始参考相为半径 $R$ 的圆，圆心位于 $(x_0/R,y_0/R)=(3/2,4)$。本算例取 $R=1$，因此初始圆心为 $(1.5,4)$，初始界面为：
+\begin{equation}
+(x-\tfrac32 R)^2+(y-4R)^2\le R^2.
+\label{eq:corner_flow_initial_circle}
+\end{equation}
+根据圆与各网格单元的相交面积初始化体积分数 $C_{ij}^0$；圆外为另一相。二维问题中的体积可理解为单位厚度下的面积。
+
+取 $R=1$ 和计算域 $[0,6]\times[0,6]$，初始界面及速度场的流线如图~\ref{fig:corner_flow_initial} 所示。由式~\eqref{eq:corner_flow_velocity} 可知，流线满足 $xy=\text{常数}$，箭头表示流动方向。
+
+\pyfigure{figures/corner_flow.py}
+    {角点流动算例的初始圆形界面及流线。}
+    {fig:corner_flow_initial}
+
+\subsubsection{网格和参考解}
+
+论文采用 Cartesian 网格，以圆半径内的网格数 $N=R/\Delta x$ 表示分辨率。表 2 的三组网格为 $N=8,16,32$，即 $\Delta x=R/N$；文中以本文方法在 $N=64$ 的网格上得到的结果作为参考解。图 4 展示了初始圆、参考解，以及 $N=32$ 时不同方法的结果。
+
+由给定速度场还可直接推导连续问题的解析界面。质点满足 $\mathrm dx/\mathrm dt=x$、$\mathrm dy/\mathrm dt=-y$，故在时间 $t$ 的界面为
+\begin{equation}
+\left(\frac{xe^{-t}-\tfrac32 R}{R}\right)^2+
+\left(\frac{ye^{t}-4R}{R}\right)^2=1.
+\label{eq:corner_flow_exact}
+\end{equation}
+它是一条椭圆，中心为 $(\tfrac32 Re^t,4Re^{-t})$，两个半轴分别为 $Re^t$ 和 $Re^{-t}$，面积保持为 $\pi R^2$。这条解析界面由速度场推导得到，并非论文表 2 使用的数值参考解。
+
+取 $R=1$、$t=0.7$ 时，椭圆中心为 $(\tfrac32 e^{0.7},4e^{-0.7})\approx(3.02,1.99)$，长、短半轴分别为 $e^{0.7}\approx2.01$ 和 $e^{-0.7}\approx0.50$，其形状见图~\ref{fig:corner_flow_t07}。
+
+\pyfigure[function=draw_t07]{figures/corner_flow.py}
+    {$R=1$ 时角落流在 $t=0.7$ 的解析椭圆界面}
+    {fig:corner_flow_t07}
+\FloatBarrier
+
+\subsubsection{计算域、时间步与边界}
+
+论文在该算例的文字和图表说明中没有明确给出完整计算域尺寸、边界条件、终止时间和时间步长，不能将其视为已知的原文参数。复现时应自行指定这些条件，并确保在整个计算期间参考相不穿过计算域边界；否则计算域内的总体积变化还包含边界净通量。
+
+本笔记取 $R=1$、计算域 $[0,6]\times[0,6]$，并可自行选择终止时间 $t_f=\ln 2$。此时椭圆终态中心为 $(3,2)$，半轴为 $2$ 和 $1/2$，输运过程中界面保持在域内。这是一组便于实现的自拟设置，不保证与论文表 2 的运行条件一致。边界速度按式~\eqref{eq:corner_flow_velocity} 给定；入流边界置为另一相，并保证参考相不触及边界。时间步应满足具体算法的稳定和几何限制，例如论文方法采用的充分条件为
+\begin{equation}
+\max_{\mathrm{interface}}\left(
+\frac{|u|\Delta t}{\Delta x}+\frac{|v|\Delta t}{\Delta y}\right)<\frac12.
+\end{equation}
+计算时应结合所用面速度和全部相关界面单元选取 $\Delta t$，并记录实际 Courant 数。
+
+\subsubsection{评价指标}
+
+记第 $n$ 个时间步的参考相总面积为
+\begin{equation}
+V^n=\sum_{i,j} C_{ij}^n\,\Delta A_{ij}.
+\label{eq:corner_flow_volume}
+\end{equation}
+论文采用的每步平均绝对面积变化量及初末面积相对变化为
+\begin{equation}
+L_1=\frac1{N_t}\sum_{n=1}^{N_t}|V^n-V^{n-1}|,
+\qquad
+\mathrm{Change}=\frac{V^0-V^{N_t}}{V^0}.
+\label{eq:corner_flow_conservation_metrics}
+\end{equation}
+这里 $N_t$ 是时间步数，$100\,\mathrm{Change}$ 为百分数；正值表示净损失，负值表示净增加。$L_1$ 的绝对值求和可发现中间步骤发生、但在最终时刻相互抵消的变化。等面积网格上，计算 $\mathrm{Change}$ 时可约去共同的单元面积，直接使用 $\sum C_{ij}$；非均匀网格仍须按式~\eqref{eq:corner_flow_volume} 加权。
+
+界面精度可通过数值体积分数与参考体积分数逐单元比较。论文给出误差形式 $E=\sum_{i,j}|C_{ij}-\widetilde C_{ij}|$，其中 $\widetilde C$ 在表 2 中来自 $N=64$ 的数值参考解。若使用式~\eqref{eq:corner_flow_exact} 构造解析参考解，需计算椭圆与各单元的相交面积，并注明误差的归一化方式。守恒和界面精度应分别检查：总体积不变并不意味着界面形状没有误差。
+
+论文表 2 中，不含压缩膨胀项的基准方法总体积损失约为 $15\%$；其方法在所列分辨率下的体积变化显示为零。由于自拟算例的计算域、终止时间和时间步等可能不同，不应期待直接重现表中的具体数值。
