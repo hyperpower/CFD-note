@@ -8,11 +8,127 @@
 \label{eq:line-equation}
 \end{equation}
 
-其中，$\mathbf{n}$ 是界面法向量 (normal vector)，$\alpha$ 是常数。原文称单元内直线部分的面积等于该单元的体积分数 (volume fraction)。
+其中，$\mathbf{n}$ 是界面法向量 (normal vector)，$\alpha$ 是确定界面位置的常数。重构界面将单元分成两部分，参考相所占面积与单元总面积之比应等于该单元的体积分数。
 
 确定\eqfullref{eq:line-equation} 主要分为两个步骤：
 
 \begin{enumerate}
 \item 确定法向量 $\mathbf{n}$。
-\item 确定常数 $\alpha$，使单元内直线部分的面积等于单元体积分数 (volume fraction) $C$。
+\item 确定常数 $\alpha$，使重构出的参考相面积占单元面积的比例等于体积分数 $C$。
 \end{enumerate}
+
+\subsection{Weymouth--Yue 界面重构方法}
+\label{sec:vof_wy_reconstruction}
+
+Weymouth 和 Yue \cite{Weymouth2010} 提出了一种基于局部体积分数的 PLIC 重构方法。其关键是先判断界面的主要方向，再根据中心单元的体积分数和界面倾斜方向选择相邻的列或行，用单侧差分估计界面法向。得到法向后，仍需根据中心单元的体积分数确定截距 $\alpha$。
+
+以下结合二维均匀方形网格说明基本思想。中心单元为 $K_{i,j}$，边长为 $h$，局部邻域为 $3\times3$ 个单元。设参考相位于 $\mathbf n\cdot\mathbf x\le\alpha$ 一侧，$\mathbf n$ 指向参考相外部。只对 $0<C_{i,j}<1$ 的界面单元重构。
+
+\subsubsection{第一步，选择列高或行宽}
+
+先由相邻单元的体积分数给出一个粗略外法向。下面采用中心差分作为说明
+\begin{equation}
+\widetilde n_x=-\frac{C_{i+1,j}-C_{i-1,j}}{2h},
+\qquad
+\widetilde n_y=-\frac{C_{i,j+1}-C_{i,j-1}}{2h}.
+\label{eq:wy_coarse_normal}
+\end{equation}
+这个粗略法向用于判断界面的大致朝向，无需归一化。沿 $y$ 方向累加三个单元的体积分数，定义列高 $H$；沿 $x$ 方向累加则得到行宽 $W$
+\begin{equation}
+H_{i+p}=h\sum_{q=-1}^{1}C_{i+p,j+q},
+\qquad
+W_{j+q}=h\sum_{p=-1}^{1}C_{i+p,j+q},
+\quad p,q=-1,0,1.
+\label{eq:wy_height_width}
+\end{equation}
+比较粗略法向的分量，选择累加方向
+\begin{equation}
+\begin{cases}
+|\widetilde n_y|\ge|\widetilde n_x| & \text{使用列高 }H,\\
+|\widetilde n_x|>|\widetilde n_y| & \text{使用行宽 }W.
+\end{cases}
+\label{eq:wy_axis_choice}
+\end{equation}
+例如，界面近似水平时，法向的 $y$ 分量较大，可以将界面表示为 $y=sx+b$ 并使用列高。当界面在整列宽度内均位于三单元列的上、下边界之间，且参考相在下方时，$H$ 是参考相面积除以列宽，也就是相对于列底的平均高度。对直线界面，平均高度等于列中心处的界面高度，因此可用相邻列高之差计算斜率。选择法向较大的坐标方向累加，有助于减小界面穿出累加区域的可能性。
+
+\subsubsection{第二步，选择单侧差分}
+
+若界面穿出用于累加的三单元列顶部或底部，列高只能反映该区域内的参考相，无法反映区域之外的界面高度，称为列高截断。行宽也存在类似问题。Weymouth--Yue 方法利用中心单元是否超过半满，以及界面的倾斜方向，选择较可能未被截断的相邻列或行。
+
+先考虑使用列高、参考相位于界面下方的情况。设界面斜率为 $s=\mathrm dy/\mathrm dx$，定义前向和后向差分
+\begin{equation}
+s^+=\frac{H_{i+1}-H_i}{h},
+\qquad
+s^-=\frac{H_i-H_{i-1}}{h}.
+\label{eq:wy_one_sided_slopes}
+\end{equation}
+对局部直线界面，中心单元的体积分数大于或小于 $1/2$，分别对应界面在单元中心上方或下方。结合界面的倾斜方向，可以按表~\ref{tab:wy_selection} 选择单侧差分。
+
+\begin{table}[htbp]
+\centering
+\caption{参考相在界面下方、使用列高时的单侧差分选择}
+\label{tab:wy_selection}
+\begin{tabular}{llll}
+\hline
+中心体积分数 & 界面倾斜 & 可能截断的位置 & 选择 \\
+\hline
+$C_{i,j}>1/2$ & 左高右低 & 左列顶部 & 右列，$s^+$ \\
+$C_{i,j}<1/2$ & 左高右低 & 右列底部 & 左列，$s^-$ \\
+$C_{i,j}>1/2$ & 左低右高 & 右列顶部 & 左列，$s^-$ \\
+$C_{i,j}<1/2$ & 左低右高 & 左列底部 & 右列，$s^+$ \\
+\hline
+\end{tabular}
+\end{table}
+
+例如，参考相在下方，界面左高右低且中心单元超过半满时，左列更容易从顶部穿出累加区域，选择中心列与右列的前向差分。若中心单元不足半满，则右列可能从底部穿出，应选择后向差分。这里的判断依赖局部界面近似直线且粗略方向判断正确，复杂界面或不足以解析的薄结构需要另外处理。
+
+\subsubsection{从差分构造界面法向}
+
+对于参考相位于界面上方或下方的两种情况，可用外法向的符号统一处理。令
+\begin{equation}
+\sigma_y=\operatorname{sgn}(\widetilde n_y),
+\qquad B_x=(2C_{i,j}-1)\widetilde n_x.
+\end{equation}
+选择列高时，界面斜率 $s=\mathrm dy/\mathrm dx$ 和外法向为
+\begin{equation}
+s=
+\begin{cases}
+\displaystyle\sigma_y\frac{H_{i+1}-H_i}{h},&B_x>0,\\[5pt]
+\displaystyle\sigma_y\frac{H_i-H_{i-1}}{h},&B_x<0,
+\end{cases}
+\qquad
+\mathbf n=\sigma_y(-s,1).
+\label{eq:wy_normal_height}
+\end{equation}
+这里 $\sigma_y$ 将参考相在上方时的列高变化换算成界面高度变化；它也保证构造出的法向指向参考相外部。
+
+同理，选择行宽时，令 $t=\mathrm dx/\mathrm dy$，并定义
+\begin{equation}
+\sigma_x=\operatorname{sgn}(\widetilde n_x),
+\qquad B_y=(2C_{i,j}-1)\widetilde n_y.
+\end{equation}
+对应的界面斜率和外法向为
+\begin{equation}
+t=
+\begin{cases}
+\displaystyle\sigma_x\frac{W_{j+1}-W_j}{h},&B_y>0,\\[5pt]
+\displaystyle\sigma_x\frac{W_j-W_{j-1}}{h},&B_y<0,
+\end{cases}
+\qquad
+\mathbf n=\sigma_x(1,-t).
+\label{eq:wy_normal_width}
+\end{equation}
+以上公式按本节的参考相外法向约定整理，用于说明二维均匀网格上的选择逻辑。当 $B_x=0$ 或 $B_y=0$ 时，理想直线界面下可选择有效的单侧差分。实际实现应明确零值的处理方式；若粗略法向为零，或邻域中的界面形状不满足局部单值界面的假设，则需要设置退化处理或采用其他重构方法。
+
+\subsubsection{第三步，确定界面位置}
+
+获得外法向 $\mathbf n$ 后，根据中心单元体积分数确定 $\alpha$，使参考相面积满足
+\begin{equation}
+\operatorname{Area}\!\left(
+K_{i,j}\cap\{\mathbf x:\mathbf n\cdot\mathbf x\le\alpha\}
+\right)=C_{i,j}h^2.
+\label{eq:wy_plic_volume}
+\end{equation}
+确定 $\alpha$ 后，$\mathbf n\cdot\mathbf x=\alpha$ 即为该单元内的 PLIC 界面。若法向经过归一化，$\alpha$ 需要与之采用相同的缩放。
+
+与 ELVIRA 分别构造候选界面并比较邻域体积分数误差的思路相比，这里通过主方向和单侧差分选择直接估计法向，随后仍要根据体积分数定位最终界面。三维扩展中，可沿选定主轴累加体积分数，并沿另外两个方向分别估计界面斜率。论文 \cite{Weymouth2010} 对该重构方法的精度和效率进行了分析。
